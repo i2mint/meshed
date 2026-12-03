@@ -1,4 +1,4 @@
-> built 2026-11-23 10:16 UTC from a949df3 (master) · meshed 0.1.187. Details: build_info.json
+> built 2026-12-03 10:20 UTC from 27316c9 (master) · meshed 0.1.188. Details: build_info.json
 
 # index.html.md
 
@@ -5786,16 +5786,18 @@ Display `graph` (a networkx graph) in a notebook with ipywidgets controls (needs
 
 # About this build
 
-This documentation was built on **2026-11-23 10:16 UTC** from commit <a href="https://github.com/i2mint/meshed/commit/a949df34d0bb66991eda65c12adac4fbdda1cda1"><code>a949df3</code></a> on branch <code>master</code>, for **meshed 0.1.187** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-03 10:20 UTC** from commit <a href="https://github.com/i2mint/meshed/commit/27316c9b0d8fb77aed96136519998bb3e734b790"><code>27316c9</code></a> on branch <code>master</code>, for **meshed 0.1.188** (from <code>pyproject.toml</code>).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.188) is behind the latest release on PyPI (0.1.189): `pip install meshed` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/meshed/commit/a949df34d0bb66991eda65c12adac4fbdda1cda1"><code>a949df34d0bb66991eda65c12adac4fbdda1cda1</code></a> |
+| Commit              | <a href="https://github.com/i2mint/meshed/commit/27316c9b0d8fb77aed96136519998bb3e734b790"><code>27316c9b0d8fb77aed96136519998bb3e734b790</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -5806,9 +5808,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/meshed</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/meshed/actions/runs/45154405429">45154405429</a>        |
+| Run          | <a href="https://github.com/i2mint/meshed/actions/runs/47084778703">47084778703</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>a949df34d0bb66991eda65c12adac4fbdda1cda1</code> (in the history of the built commit) |
+| Event commit | <code>27316c9b0d8fb77aed96136519998bb3e734b790</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -5833,13 +5835,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/meshed/0.1.187/">0.1.187</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/meshed/0.1.189/">0.1.189</a>, newer than the documented version (0.1.188).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/meshed && cd meshed
-git checkout a949df34d0bb66991eda65c12adac4fbdda1cda1
+git checkout 27316c9b0d8fb77aed96136519998bb3e734b790
 pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
