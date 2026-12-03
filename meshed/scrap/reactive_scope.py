@@ -131,6 +131,18 @@ class ReactiveScope(MutableMapping):
     side-effect of writing to the scope, not because we asked for it, triggering the
     computation
 
+    The reaction chains: a node's output triggers the nodes that consume it, in
+    topological order, whatever the order the nodes were given in.
+
+    >>> def inc(a):
+    ...     return a + 1
+    >>> def double(x):
+    ...     return x * 2
+    >>> chain = ReactiveScope([FuncNode(double, out='y'), FuncNode(inc, out='x')])
+    >>> chain['a'] = 1
+    >>> chain
+    <ReactiveScope with .scope: {'a': 1, 'x': 2, 'y': 4}>
+
     Let's clear the scope and show that by specifying ``a`` and ``b``, we get all the
     other values of the network.
 
@@ -159,8 +171,31 @@ class ReactiveScope(MutableMapping):
             for k, names in self.dag.graph.items()
             if k in self.dag.var_nodes
         }
+        # The func nodes a write to a key can set off: those downstream of it (its
+        # consumers, the consumers of their outputs, ...), in topological order, so an
+        # output is always written before the nodes that consume it run. Keyed by name
+        # (a func node's name is unique in a DAG).
+        order = {fn.name: i for i, fn in enumerate(self.dag.func_nodes)}
+        self._triggered_by_var_node = {
+            k: [
+                func_node_of_name[name]
+                for name in sorted(self._downstream_func_node_names(k), key=order.get)
+            ]
+            for k in self.func_nodes_for_var_node
+        }
         self.scope_factory = scope_factory
         self.clear()
+
+    def _downstream_func_node_names(self, var_node):
+        """Names of all the func nodes reachable from ``var_node`` in the DAG"""
+        graph = self.dag.graph
+        seen, todo = set(), [var_node]
+        while todo:
+            for name in graph.get(todo.pop(), ()):
+                if name not in seen:
+                    seen.add(name)
+                    todo.extend(graph.get(name, ()))  # a func node's outputs
+        return seen
 
     def clear(self):
         """
@@ -176,11 +211,12 @@ class ReactiveScope(MutableMapping):
     def __setitem__(self, k, v):
         # write the value under the key
         self.scope[k] = v
-        # TODO: Need to make sure the func_node are in topological order
-        # TODO: The .get(k, ()): prefill with missing keys at init time instead?
-        for func_node in self.func_nodes_for_var_node.get(k, ()):
-            # "try" calling the func_node on the scope (if scope doesn't have enough
-            #
+        # The func nodes downstream of ``k``, in topological order: each one's output
+        # is in the scope before the nodes consuming it are tried, so the reaction
+        # chains, whatever the order of the nodes (see i2mint/meshed#111).
+        for func_node in self._triggered_by_var_node.get(k, ()):
+            # "try" calling the func_node on the scope (it only computes if the scope
+            # has all it needs)
             func_node.call_on_scope(self.scope)
 
     def __len__(self):
