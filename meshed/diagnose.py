@@ -86,12 +86,19 @@ def _normalise(annotation):
 
 def _satisfies(a, b) -> bool:
     """Whether a value annotated ``a`` can be used where ``b`` is expected."""
-    if isinstance(a, list) and isinstance(b, list):  # the parameter list of a Callable[[...], R]
+    if isinstance(a, list) and isinstance(
+        b, list
+    ):  # the parameter list of a Callable[[...], R]
         return len(a) == len(b) and all(_satisfies(x, y) for x, y in zip(a, b))
     a, b = _normalise(a), _normalise(b)
     if a is b or a == b:
         return True
-    if a is typing.Any or b is typing.Any or a is Parameter.empty or b is Parameter.empty:
+    if (
+        a is typing.Any
+        or b is typing.Any
+        or a is Parameter.empty
+        or b is Parameter.empty
+    ):
         return True
     if b in _NUMERIC_TOWER.get(a, ()):
         return True
@@ -108,7 +115,9 @@ def _satisfies(a, b) -> bool:
         return False
     a_args, b_args = typing.get_args(a), typing.get_args(b)
     if a_args and b_args and a_origin is b_origin and len(a_args) == len(b_args):
-        return all(_satisfies(x, y) for x, y in zip(a_args, b_args))  # same container: the elements must fit too
+        return all(
+            _satisfies(x, y) for x, y in zip(a_args, b_args)
+        )  # same container: the elements must fit too
     return True
 
 
@@ -195,7 +204,9 @@ class NearMiss:
 class MeshReport:
     """Everything :func:`diagnose_mesh` found about a set of functions."""
 
-    functions: Sequence[str]  #: the unique node names of the functions, as the DAG calls them
+    functions: Sequence[
+        str
+    ]  #: the unique node names of the functions, as the DAG calls them
     mismatches: list[Mismatch] = field(default_factory=list)
     near_misses: list[NearMiss] = field(default_factory=list)
 
@@ -228,8 +239,16 @@ class MeshReport:
             return f"{len(self.functions)} functions mesh as they are."
         lines = []
         if self.mismatches:
-            lines.append(f"{len(self.mismatches)} mismatches over {len(self.functions)} functions:")
-            lines += [f"- {m}" for m in sorted(self.mismatches, key=lambda m: (m.severity != "conflict", m.param, m.aspect))]
+            lines.append(
+                f"{len(self.mismatches)} mismatches over {len(self.functions)} functions:"
+            )
+            lines += [
+                f"- {m}"
+                for m in sorted(
+                    self.mismatches,
+                    key=lambda m: (m.severity != "conflict", m.param, m.aspect),
+                )
+            ]
         if self.near_misses:
             lines.append(f"{len(self.near_misses)} near-miss names:")
             lines += [f"- {n}" for n in self.near_misses]
@@ -239,7 +258,9 @@ class MeshReport:
 def _show(value) -> str:
     if value is Parameter.empty:
         return "<empty>"
-    if value is Parameter.POSITIONAL_ONLY or isinstance(value, type(Parameter.POSITIONAL_ONLY)):
+    if value is Parameter.POSITIONAL_ONLY or isinstance(
+        value, type(Parameter.POSITIONAL_ONLY)
+    ):
         return value.name
     return getattr(value, "__name__", None) if isinstance(value, type) else repr(value)
 
@@ -290,7 +311,9 @@ def diagnose_mesh(
     from meshed.itools import root_nodes
     from meshed.util import not_set_to_empty
 
-    dag = DAG(list(funcs), parameter_merge=lambda first, *_: first)  # accept everything: we do the judging
+    dag = DAG(
+        list(funcs), parameter_merge=lambda first, *_: first
+    )  # accept everything: we do the judging
     roots = set(root_nodes(dag._node_graph))
     names = [node.name for node in dag.func_nodes]
     outputs = {node.out for node in dag.func_nodes}
@@ -322,11 +345,25 @@ def diagnose_mesh(
     for param, found in users.items():
         if len(found) > 1:
             continue  # shared: already one mesh input
-        for match in difflib.get_close_matches(param, sorted(candidates - {param}), n=1, cutoff=near_miss_cutoff):
-            if any(n.param == match and n.resembles == param for n in report.near_misses):
+        for match in difflib.get_close_matches(
+            param, sorted(candidates - {param}), n=1, cutoff=near_miss_cutoff
+        ):
+            if any(
+                n.param == match and n.resembles == param for n in report.near_misses
+            ):
                 continue  # the pair was reported from the other side
-            where = f"output of {match}" if match in outputs else f"argument of {', '.join(argument_names[match])}"
+            where = (
+                f"output of {match}"
+                if match in outputs
+                else f"argument of {', '.join(argument_names[match])}"
+            )
             report.near_misses.append(
-                NearMiss(param, found[0][0], match, where, difflib.SequenceMatcher(None, param, match).ratio())
+                NearMiss(
+                    param,
+                    found[0][0],
+                    match,
+                    where,
+                    difflib.SequenceMatcher(None, param, match).ratio(),
+                )
             )
     return report
