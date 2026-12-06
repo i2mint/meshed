@@ -4,8 +4,6 @@ import inspect
 import typing
 from functools import partial
 
-import numpy as np
-
 import pytest
 
 from meshed import DAG, FuncNode
@@ -125,6 +123,18 @@ def _mk(default):
     return same
 
 
+class Ambiguous:
+    """Like a numpy array as a default: ``==`` has no truth value."""
+
+    def __eq__(self, other):
+        return self
+
+    def __bool__(self):
+        raise ValueError("The truth value is ambiguous")
+
+    __hash__ = None
+
+
 NAN = float("nan")
 CASES = {
     "same-named lambdas": [lambda x=1: x, lambda x=2: x],
@@ -134,7 +144,7 @@ CASES = {
         lambda x: x,  # replaced below by real functions with an output name
     ],
     "nan default": [_mk(NAN), _mk(NAN)],
-    "equal numpy defaults": [_mk(np.zeros(2)), _mk(np.zeros(2))],
+    "ambiguous == defaults": [_mk(Ambiguous()), _mk(Ambiguous())],
     "string vs real annotation": None,  # built below
     "annotated vs bare": None,
     "kinds": [f, g],
