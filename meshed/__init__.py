@@ -33,6 +33,7 @@ from meshed.base import FuncNode, compare_signatures
 from meshed.makers import code_to_dag, code_to_fnodes, dot_to_dag
 from meshed.itools import random_graph, topological_sort
 from meshed.slabs import Slabs
+from meshed.diagnose import diagnose_mesh, annotations_compatible
 from meshed.util import (
     iterize,
     ConditionalIterize,
