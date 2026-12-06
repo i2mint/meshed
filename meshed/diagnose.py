@@ -28,8 +28,8 @@ it at the source instead.
 {'same_annotation': False, 'same_default': False}
 >>> print(report.explain())  # doctest: +NORMALIZE_WHITESPACE
 2 mismatches over 2 functions:
-- k: default differs (f=1, g=2): conflict. Suggested: Sig.ch_defaults on one of them, or same_default=False
-- x: annotation differs (f=int, g=float): compatible, safe to relax. Suggested: same_annotation=False
+- k: default differs (f_=1, g_=2): conflict. Suggested: Sig.ch_defaults on one of them, or same_default=False
+- x: annotation differs (f_=int, g_=float): compatible, safe to relax. Suggested: same_annotation=False
 """
 
 from __future__ import annotations
@@ -67,8 +67,28 @@ _NUMERIC_TOWER = {bool: (int, float, complex), int: (float, complex), float: (co
 AnnotationCompat = Callable[[object, object], bool]
 
 
+def _normalise(annotation):
+    """Strip wrappers that do not change what a value must be: ``Annotated``, ``NewType``, ``TypeVar``, ``Literal``."""
+    while True:
+        origin = typing.get_origin(annotation)
+        if origin is typing.Annotated:
+            annotation = typing.get_args(annotation)[0]
+        elif hasattr(annotation, "__supertype__"):  # NewType
+            annotation = annotation.__supertype__
+        elif isinstance(annotation, typing.TypeVar):
+            annotation = annotation.__bound__ or typing.Any
+        elif origin is typing.Literal:
+            kinds = {type(v) for v in typing.get_args(annotation)}
+            return kinds.pop() if len(kinds) == 1 else typing.Any
+        else:
+            return annotation
+
+
 def _satisfies(a, b) -> bool:
     """Whether a value annotated ``a`` can be used where ``b`` is expected."""
+    if isinstance(a, list) and isinstance(b, list):  # the parameter list of a Callable[[...], R]
+        return len(a) == len(b) and all(_satisfies(x, y) for x, y in zip(a, b))
+    a, b = _normalise(a), _normalise(b)
     if a is b or a == b:
         return True
     if a is typing.Any or b is typing.Any or a is Parameter.empty or b is Parameter.empty:
@@ -79,19 +99,22 @@ def _satisfies(a, b) -> bool:
     if len(a_members) > 1 or len(b_members) > 1:
         return all(any(_satisfies(x, y) for y in b_members) for x in a_members)
     a_origin, b_origin = typing.get_origin(a) or a, typing.get_origin(b) or b
-    if isinstance(a_origin, type) and isinstance(b_origin, type):
-        try:
-            return issubclass(a_origin, b_origin)
-        except TypeError:
+    if not (isinstance(a_origin, type) and isinstance(b_origin, type)):
+        return False
+    try:
+        if not issubclass(a_origin, b_origin):
             return False
-    return False
+    except TypeError:
+        return False
+    a_args, b_args = typing.get_args(a), typing.get_args(b)
+    if a_args and b_args and a_origin is b_origin and len(a_args) == len(b_args):
+        return all(_satisfies(x, y) for x, y in zip(a_args, b_args))  # same container: the elements must fit too
+    return True
 
 
 def _union_members(annotation) -> tuple:
     origin = typing.get_origin(annotation)
-    if origin is typing.Union or (origin is not None and getattr(origin, "__name__", "") == "UnionType"):
-        return typing.get_args(annotation)
-    if type(annotation).__name__ == "UnionType":  # ``int | None``
+    if origin is typing.Union or type(annotation).__name__ == "UnionType":
         return typing.get_args(annotation)
     return (annotation,)
 
@@ -101,8 +124,10 @@ def annotations_compatible(a, b) -> bool:
 
     Not equality: a value of the narrower type does what the wider one needs. ``Any`` and a missing
     annotation meet everything; ``int`` meets ``float`` (the numeric tower); a subclass meets its base;
-    ``X`` meets ``X | None``; generics compare by their origin (``list[int]`` meets ``list[str]``: the
-    element types are not checked).
+    ``X`` meets ``X | None``; ``Annotated``, ``NewType``, ``TypeVar`` and ``Literal`` are looked through; a
+    generic meets another of the same container only when its elements fit (``list[int]`` meets
+    ``list[float]``, not ``list[str]``); different containers meet by their origin classes
+    (``list[int]`` meets ``Sequence[int]``).
 
     >>> annotations_compatible(int, float), annotations_compatible(float, int)
     (True, True)
@@ -112,7 +137,9 @@ def annotations_compatible(a, b) -> bool:
     (True, True)
     >>> annotations_compatible(inspect.Parameter.empty, str), annotations_compatible(typing.Any, bytes)
     (True, True)
-    >>> annotations_compatible(list[int], typing.Sequence[int])
+    >>> annotations_compatible(list[int], typing.Sequence[int]), annotations_compatible(list[int], list[str])
+    (True, False)
+    >>> annotations_compatible(typing.Literal["a"], str)
     True
     """
     return _satisfies(a, b) or _satisfies(b, a)
@@ -139,7 +166,10 @@ class Mismatch:
         return f"conflict. Suggested: {_SIG_FIX[self.aspect]} on one of them, or {self.flag}=False"
 
     def __str__(self) -> str:
-        shown = ", ".join(f"{fn}={_show(v)}" for fn, v in self.values.items())
+        shown = ", ".join(
+            f"{fn}={v if self.aspect == 'annotation' and isinstance(v, str) else _show(v)}"
+            for fn, v in self.values.items()
+        )
         head = f"{self.param}: {self.aspect} differs ({shown}): "
         return head + self.suggestion
 
@@ -165,7 +195,7 @@ class NearMiss:
 class MeshReport:
     """Everything :func:`diagnose_mesh` found about a set of functions."""
 
-    functions: Sequence[str]
+    functions: Sequence[str]  #: the unique node names of the functions, as the DAG calls them
     mismatches: list[Mismatch] = field(default_factory=list)
     near_misses: list[NearMiss] = field(default_factory=list)
 
@@ -218,80 +248,85 @@ def _name_of(func: Callable) -> str:
     return getattr(func, "__name__", None) or type(func).__name__
 
 
+def _same(values: Sequence) -> bool:
+    """Whether all values are equal by the merger's own test (``==``); a comparison that fails is a difference."""
+    first, *rest = values
+    try:
+        return all(bool(v == first) for v in rest)
+    except Exception:  # e.g. numpy arrays: the truth value is ambiguous
+        return False
+
+
+def _resolved(annotation, func):
+    """A string annotation evaluated in the function's module; unresolvable ones stay as written."""
+    if isinstance(annotation, str):
+        try:
+            return eval(annotation, getattr(func, "__globals__", {}))  # noqa: S307 (the code's own annotation)
+        except Exception:
+            return annotation
+    return annotation
+
+
 def diagnose_mesh(
     funcs: Iterable[Callable],
     *,
     compatible: AnnotationCompat = annotations_compatible,
     near_miss_cutoff: float = DFLT_NEAR_MISS_CUTOFF,
 ) -> MeshReport:
-    """Report every way ``funcs`` disagree about the parameters they share, and the names that nearly match.
+    """Report every way ``funcs`` disagree about the inputs they share, and the names that nearly match.
 
-    ``compatible`` decides whether two different annotations can meet (default
-    :func:`annotations_compatible`); ``near_miss_cutoff`` is the ``difflib`` ratio for suspicious names.
-    A function whose signature cannot be introspected is skipped. String annotations are resolved
-    (``typing.get_type_hints``) before they are compared; one that cannot be resolved is compared as written.
+    ``funcs`` are callables or ``FuncNode`` s. They are wired exactly as ``DAG`` wires them (an argument named
+    like another function's output is connected to it, ``bind`` is honoured, functions are told apart by
+    their unique node names), and only the **input** variables of that mesh, the ones ``DAG`` must merge,
+    are compared, with the merger's own test (``==`` on the raw kind, default and annotation). So
+    ``report.ok`` means ``DAG(funcs)`` builds with the default merger, and ``report.suggested_merger()`` always
+    builds it.
+
+    ``compatible`` decides whether two different annotations (string annotations evaluated in their module)
+    can meet, default :func:`annotations_compatible`; ``near_miss_cutoff`` is the ``difflib`` ratio for
+    suspicious names.
     """
-    funcs = list(funcs)
-    names = [_name_of(f) for f in funcs]
-    params_by_name: dict[str, list[tuple[str, Parameter]]] = {}
-    for func, name in zip(funcs, names):
-        try:
-            parameters = inspect.signature(func).parameters
-        except (TypeError, ValueError):
-            continue
-        hints = _resolved_hints(func)
-        for p in parameters.values():
-            if p.kind in (Parameter.VAR_POSITIONAL, Parameter.VAR_KEYWORD):
-                continue
-            if p.name in hints:  # string annotations (``from __future__ import annotations``) resolved
-                p = p.replace(annotation=hints[p.name])
-            params_by_name.setdefault(p.name, []).append((name, p))
+    from meshed.dag import DAG
+    from meshed.itools import root_nodes
+    from meshed.util import not_set_to_empty
+
+    dag = DAG(list(funcs), parameter_merge=lambda first, *_: first)  # accept everything: we do the judging
+    roots = set(root_nodes(dag._node_graph))
+    names = [node.name for node in dag.func_nodes]
+    outputs = {node.out for node in dag.func_nodes}
+
+    users: dict[str, list[tuple[str, Parameter, object]]] = {}
+    for node in dag.func_nodes:
+        for arg, src in node.bind.items():
+            if src in roots:
+                param = not_set_to_empty(node.sig.parameters[arg]).replace(name=src)
+                users.setdefault(src, []).append((node.name, param, node.func))
 
     report = MeshReport(functions=names)
-    for param, users in params_by_name.items():
-        if len(users) < 2:
+    for param, found in users.items():
+        if len(found) < 2:
             continue
         for aspect in _ASPECTS:
-            values = {fn: getattr(p, aspect if aspect != "annotation" else "annotation") for fn, p in users}
-            distinct = list(dict.fromkeys(map(_hashable, values.values())))
-            if len(distinct) < 2:
+            values = {fn: getattr(p, aspect) for fn, p, _ in found}
+            if _same(list(values.values())):
                 continue
             severity = "conflict"
-            if aspect == "annotation" and all(compatible(a, b) for a in values.values() for b in values.values()):
-                severity = "compatible"
+            if aspect == "annotation":
+                resolved = [_resolved(p.annotation, func) for _, p, func in found]
+                if all(compatible(a, b) for a in resolved for b in resolved):
+                    severity = "compatible"
             report.mismatches.append(Mismatch(param, aspect, values, severity))
 
-    produced = {name: f"output of {name}" for name in names}
-    argument_names = {
-        p: [fn for fn, _ in users] for p, users in params_by_name.items()
-    }
-    shared = {p for p, users in params_by_name.items() if len(users) > 1}
-    candidates = set(argument_names) | set(produced)
-    for param, users in params_by_name.items():
-        if param in shared or param in produced:
-            continue  # shared: already a mesh input; produced: already wired to the function that makes it
-        others = sorted(candidates - {param})
-        for match in difflib.get_close_matches(param, others, n=1, cutoff=near_miss_cutoff):
+    argument_names = {p: [fn for fn, _, _ in found] for p, found in users.items()}
+    candidates = set(argument_names) | outputs
+    for param, found in users.items():
+        if len(found) > 1:
+            continue  # shared: already one mesh input
+        for match in difflib.get_close_matches(param, sorted(candidates - {param}), n=1, cutoff=near_miss_cutoff):
             if any(n.param == match and n.resembles == param for n in report.near_misses):
                 continue  # the pair was reported from the other side
-            where = produced.get(match) or f"argument of {', '.join(argument_names[match])}"
+            where = f"output of {match}" if match in outputs else f"argument of {', '.join(argument_names[match])}"
             report.near_misses.append(
-                NearMiss(param, users[0][0], match, where, difflib.SequenceMatcher(None, param, match).ratio())
+                NearMiss(param, found[0][0], match, where, difflib.SequenceMatcher(None, param, match).ratio())
             )
     return report
-
-
-def _resolved_hints(func: Callable) -> dict:
-    """The function's annotations with strings resolved to types; ``{}`` when they cannot be."""
-    try:
-        return typing.get_type_hints(func)
-    except Exception:  # unresolvable forward reference, builtin, partial...
-        return {}
-
-
-def _hashable(value):
-    try:
-        hash(value)
-        return value
-    except TypeError:
-        return repr(value)

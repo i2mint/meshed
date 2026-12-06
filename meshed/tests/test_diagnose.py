@@ -2,10 +2,13 @@
 
 import inspect
 import typing
+from functools import partial
+
+import numpy as np
 
 import pytest
 
-from meshed import DAG
+from meshed import DAG, FuncNode
 from meshed.diagnose import annotations_compatible, diagnose_mesh
 from meshed.util import ValidationError
 
@@ -36,14 +39,16 @@ def test_the_suggested_merger_makes_the_dag_build_and_relaxes_nothing_more():
     report = diagnose_mesh([f, g])
     dag = DAG([f, g], parameter_merge=report.suggested_merger())
     assert set(inspect.signature(dag).parameters) == {"x", "k", "mode"}
-    only_annotations = diagnose_mesh([lambda y: y, f])  # shares nothing
-    assert only_annotations.flags_to_relax == {}
+    assert diagnose_mesh([lambda y: y, f]).flags_to_relax == {}  # nothing shared, nothing relaxed
+    assert diagnose_mesh([f, g]).suggested_merger().keywords == {
+        "same_annotation": False, "same_default": False, "same_kind": False,
+    }
 
 
 def test_incompatible_annotations_are_a_conflict_and_compatible_ones_are_not():
     report = diagnose_mesh([f, h])
     [annotation] = [m for m in report.mismatches if m.aspect == "annotation"]
-    assert annotation.severity == "conflict" and annotation.values == {"f": int, "h": str}
+    assert annotation.severity == "conflict" and annotation.values == {"f_": int, "h_": str}
     assert "Sig.ch_annotations" in annotation.suggestion
 
 
@@ -89,19 +94,135 @@ def test_string_annotations_are_resolved_before_they_are_compared():
     assert [m.severity for m in report.mismatches] == ["compatible"]
 
 
-def test_functions_that_agree_are_ok_and_unintrospectable_ones_are_skipped():
+def test_functions_that_agree_are_ok():
     def p(x, y=1): ...
     def q(x, y=1): ...
 
-    report = diagnose_mesh([p, q, print])
-    assert report.ok and report.explain() == "3 functions mesh as they are."
+    report = diagnose_mesh([p, q])
+    assert report.ok and report.explain() == "2 functions mesh as they are."
 
 
-def test_var_args_are_never_compared():
+def test_var_args_are_compared_as_the_dag_does():
     def a(*args, **kwargs): ...
     def b(*args: int, **kwargs: str): ...
 
-    assert diagnose_mesh([a, b]).ok
+    report = diagnose_mesh([a, b])
+    assert {m.param for m in report.mismatches} == {"args", "kwargs"}
+    DAG([a, b], parameter_merge=report.suggested_merger())
+
+
+def _builds(funcs, **kw):
+    try:
+        DAG(funcs, **kw)
+        return True
+    except Exception:  # the merger's ValidationError, or a numpy default's ambiguous ==
+        return False
+
+
+def _mk(default):
+    def same(x=default): ...
+
+    return same
+
+
+NAN = float("nan")
+CASES = {
+    "same-named lambdas": [lambda x=1: x, lambda x=2: x],
+    "same-named closures": [_mk(1), _mk(2)],
+    "partials": [partial(lambda x, y: x, y=1), partial(lambda x, y: x, y=2)],
+    "param named like an output": [
+        lambda x: x,  # replaced below by real functions with an output name
+    ],
+    "nan default": [_mk(NAN), _mk(NAN)],
+    "equal numpy defaults": [_mk(np.zeros(2)), _mk(np.zeros(2))],
+    "string vs real annotation": None,  # built below
+    "annotated vs bare": None,
+    "kinds": [f, g],
+    "all agree": [lambda x: x, lambda x: x],
+}
+
+
+def _outputs_wired():
+    def a(x: int) -> int: ...
+    def b(a: str = "z"): ...
+    def c(a: int): ...
+
+    return [a, b, c]
+
+
+def _future_annotations():
+    ns = {}
+    exec("from __future__ import annotations\ndef p(x: 'int'): ...", ns)
+    def q(x: int): ...
+
+    return [ns["p"], q]
+
+
+def _annotated():
+    def p(x: typing.Annotated[int, "meta"]): ...
+    def q(x: int): ...
+
+    return [p, q]
+
+
+CASES["param named like an output"] = _outputs_wired()
+CASES["string vs real annotation"] = _future_annotations()
+CASES["annotated vs bare"] = _annotated()
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_the_report_agrees_with_what_the_dag_actually_does(name):
+    funcs = CASES[name]
+    report = diagnose_mesh(funcs)
+    assert report.ok == _builds(funcs) or (report.near_misses and not report.mismatches and _builds(funcs))
+    assert _builds(funcs, parameter_merge=report.suggested_merger())
+
+
+def test_a_parameter_that_is_another_functions_output_is_wired_not_compared():
+    report = diagnose_mesh(_outputs_wired())
+    assert report.ok  # `a` is produced by function a: the DAG connects it, no merge happens
+
+
+def test_functions_with_the_same_name_are_told_apart_by_their_node_names():
+    report = diagnose_mesh([lambda x=1: x, lambda x=2: x])
+    [m] = report.mismatches
+    assert len(m.values) == 2 and m.aspect == "default"
+
+
+def test_bind_of_a_funcnode_is_honoured():
+    def a(p, k=1): ...
+    def b(q, k=2): ...
+
+    nodes = [FuncNode(a, bind={"p": "p", "k": "k"}), FuncNode(b, bind={"q": "other", "k": "k"})]
+    report = diagnose_mesh(nodes)
+    assert [(m.param, m.aspect) for m in report.mismatches] == [("k", "default")]
+    assert _builds(nodes, parameter_merge=report.suggested_merger())
+
+
+@pytest.mark.parametrize(
+    "a,b,expected",
+    [
+        (list[int], list[str], False),
+        (list[int], list[float], True),
+        (typing.Callable[[int], str], typing.Callable[[str], int], False),
+        (typing.Literal["a"], str, True),
+        (typing.NewType("UserId", int), int, True),
+        (typing.TypeVar("T"), int, True),
+        (typing.Annotated[int, "m"], int, True),
+    ],
+)
+def test_generics_and_wrappers(a, b, expected):
+    assert annotations_compatible(a, b) is expected
+
+
+def test_one_unresolvable_annotation_does_not_spoil_the_others():
+    ns = {}
+    exec("from __future__ import annotations\ndef p(x: int, y: Undefined): ...", ns)
+
+    def q(x: float): ...
+
+    report = diagnose_mesh([ns["p"], q])
+    assert [(m.param, m.severity) for m in report.mismatches] == [("x", "compatible")]
 
 
 def test_explain_lists_conflicts_before_compatible_ones_with_the_fix():
