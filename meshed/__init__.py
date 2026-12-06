@@ -28,6 +28,7 @@ from meshed.dag import (
     ignore_duplicate_outs,
     raise_on_duplicate_outs,
 )
+from meshed.execution import topological_order, threaded_levels, ThreadedLevels
 from meshed.base import FuncNode, compare_signatures
 from meshed.makers import code_to_dag, code_to_fnodes, dot_to_dag
 from meshed.itools import random_graph, topological_sort
