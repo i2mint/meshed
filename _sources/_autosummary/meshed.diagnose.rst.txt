@@ -1,0 +1,27 @@
+meshed.diagnose
+===============
+
+.. automodule:: meshed.diagnose
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      DFLT_NEAR_MISS_CUTOFF
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      annotations_compatible
+      diagnose_mesh
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Mismatch
+      MeshReport
+      NearMiss
+   

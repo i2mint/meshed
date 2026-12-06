@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=4a2abb9b"></script>
+    <script src="../_static/documentation_options.js?v=a90edcc9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.189" />
+  <meta name="docsearch:version" content="0.1.190" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -326,6 +326,7 @@
 <li class="toctree-l2"><a class="reference internal" href="meshed.components.html">meshed.components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.composition.html">meshed.composition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.dag.html">meshed.dag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meshed.diagnose.html">meshed.diagnose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.execution.html">meshed.execution</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="meshed.ext.html">meshed.ext</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="meshed.ext.gk.html">meshed.ext.gk</a></li>
@@ -435,31 +436,34 @@ by an adjacency Mapping.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="meshed.dag.html#module-meshed.dag" title="meshed.dag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dag</span></code></a></p></td>
 <td><p>Making DAGs</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="meshed.execution.html#module-meshed.execution" title="meshed.execution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">execution</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="meshed.diagnose.html#module-meshed.diagnose" title="meshed.diagnose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">diagnose</span></code></a></p></td>
+<td><p>REPL-time diagnosis of a set of functions you intend to mesh into a DAG (lined#10).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="meshed.execution.html#module-meshed.execution" title="meshed.execution"><code class="xref py py-obj docutils literal notranslate"><span class="pre">execution</span></code></a></p></td>
 <td><p>Execution strategies: how a <code class="docutils literal notranslate"><span class="pre">DAG</span></code> runs its func nodes on a scope.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="meshed.ext.html#module-meshed.ext" title="meshed.ext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ext</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="meshed.ext.html#module-meshed.ext" title="meshed.ext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ext</span></code></a></p></td>
 <td><p>vendors</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="meshed.itools.html#module-meshed.itools" title="meshed.itools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itools</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="meshed.itools.html#module-meshed.itools" title="meshed.itools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">itools</span></code></a></p></td>
 <td><p>Graph operations over adjacency mappings.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="meshed.makers.html#module-meshed.makers" title="meshed.makers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">makers</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="meshed.makers.html#module-meshed.makers" title="meshed.makers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">makers</span></code></a></p></td>
 <td><p>Makers</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="meshed.rendering.html#module-meshed.rendering" title="meshed.rendering"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rendering</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="meshed.rendering.html#module-meshed.rendering" title="meshed.rendering"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rendering</span></code></a></p></td>
 <td><p>Rendering a <code class="docutils literal notranslate"><span class="pre">DAG</span></code>: as text, as code, as a dot digraph.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="meshed.slabs.html#module-meshed.slabs" title="meshed.slabs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slabs</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="meshed.slabs.html#module-meshed.slabs" title="meshed.slabs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slabs</span></code></a></p></td>
 <td><p>Tools to generate slabs.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="meshed.tools.html#module-meshed.tools" title="meshed.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="meshed.tools.html#module-meshed.tools" title="meshed.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
 <td><p>Tools to work with meshed</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="meshed.util.html#module-meshed.util" title="meshed.util"><code class="xref py py-obj docutils literal notranslate"><span class="pre">util</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="meshed.util.html#module-meshed.util" title="meshed.util"><code class="xref py py-obj docutils literal notranslate"><span class="pre">util</span></code></a></p></td>
 <td><p>Function-wrapping, naming, and small data helpers shared across <code class="docutils literal notranslate"><span class="pre">meshed</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="meshed.viz.html#module-meshed.viz" title="meshed.viz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">viz</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="meshed.viz.html#module-meshed.viz" title="meshed.viz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">viz</span></code></a></p></td>
 <td><p>Visualization utilities for the meshed package.</p></td>
 </tr>
 </tbody>

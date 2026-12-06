@@ -16,6 +16,7 @@
    components
    composition
    dag
+   diagnose
    execution
    ext
    itools

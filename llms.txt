@@ -14,6 +14,7 @@
 - [meshed.components](_autosummary/meshed.components.html.md): Ready-made extraction components for meshed graphs.
 - [meshed.composition](_autosummary/meshed.composition.html.md): Specific use of FuncNode and DAG
 - [meshed.dag](_autosummary/meshed.dag.html.md): Making DAGs
+- [meshed.diagnose](_autosummary/meshed.diagnose.html.md): REPL-time diagnosis of a set of functions you intend to mesh into a DAG (lined#10).
 - [meshed.execution](_autosummary/meshed.execution.html.md): Execution strategies: how a &#96;DAG&#96; runs its func nodes on a scope.
 - [meshed.ext](_autosummary/meshed.ext.html.md): | &#96;gk&#96;   | This module is meant to explore a different representation of a computation graph and a d...
 - [meshed.ext.gk](_autosummary/meshed.ext.gk.html.md): This module is meant to explore a different representation of a computation graph
@@ -25,7 +26,7 @@
 - [meshed.util](_autosummary/meshed.util.html.md): Function-wrapping, naming, and small data helpers shared across &#96;meshed&#96;.
 - [meshed.viz](_autosummary/meshed.viz.html.md): Visualization utilities for the meshed package.
 - [For AI agents](ai-agents.html.md): &#96;meshed&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 05:20 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 11:42 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
 
 ## Optional
 

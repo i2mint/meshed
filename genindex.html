@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=4a2abb9b"></script>
+    <script src="_static/documentation_options.js?v=a90edcc9"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.189" />
+  <meta name="docsearch:version" content="0.1.190" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -731,11 +731,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.Network.add_op">add_op() (meshed.ext.gk.Network method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.all_arguments_are_none">all_arguments_are_none() (in module meshed.slabs)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.itools.html#meshed.itools.ancestors">ancestors() (in module meshed.itools)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.annotations_compatible">annotations_compatible() (in module meshed.diagnose)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.arg_names">arg_names() (in module meshed.dag)</a>
 
@@ -744,6 +746,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.args_funcnames">args_funcnames() (in module meshed.util)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.Mismatch.aspect">aspect (meshed.diagnose.Mismatch attribute)</a>
 </li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.attr_dict">attr_dict() (in module meshed.makers)</a>
 </li>
@@ -853,14 +857,18 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.dflt_debugger_feedback">dflt_debugger_feedback() (in module meshed.dag)</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.DFLT_NEAR_MISS_CUTOFF">DFLT_NEAR_MISS_CUTOFF (in module meshed.diagnose)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.diagnose_mesh">diagnose_mesh() (in module meshed.diagnose)</a>
+</li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.dlft_factory_to_func">dlft_factory_to_func() (in module meshed.makers)</a>
 </li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.dlft_factory_to_func_mapping">dlft_factory_to_func_mapping (class in meshed.makers)</a>
 </li>
-      <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.do_nothing">do_nothing() (in module meshed.slabs)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.do_nothing">do_nothing() (in module meshed.slabs)</a>
+</li>
       <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.dot_digraph">dot_digraph() (meshed.rendering.DagRendering method)</a>
 
       <ul>
@@ -913,6 +921,8 @@ window.runMermaid = runMermaid;</script>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport.explain">explain() (meshed.diagnose.MeshReport method)</a>
+</li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.extra_wraps">extra_wraps() (in module meshed.util)</a>
 </li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.extract_dict">extract_dict() (in module meshed.util)</a>
@@ -951,6 +961,10 @@ window.runMermaid = runMermaid;</script>
       </ul></li>
       <li><a href="_autosummary/meshed.itools.html#meshed.itools.find_path">find_path() (in module meshed.itools)</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.Mismatch.flag">flag (meshed.diagnose.Mismatch property)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport.flags_to_relax">flags_to_relax (meshed.diagnose.MeshReport property)</a>
+</li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.fnode_to_jdict">fnode_to_jdict() (in module meshed.makers)</a>
 </li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.Slabs.from_dag">from_dag() (meshed.slabs.Slabs class method)</a>
@@ -961,10 +975,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.Slabs.from_func_nodes">from_func_nodes() (meshed.slabs.Slabs class method)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.from_funcs">from_funcs() (meshed.dag.DAG class method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.from_funcs">from_funcs() (meshed.dag.DAG class method)</a>
+</li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.func_name">func_name() (in module meshed.util)</a>
 </li>
       <li><a href="_autosummary/meshed.tools.html#meshed.tools.CloudFunctions.func_names">func_names (meshed.tools.CloudFunctions property)</a>
@@ -992,6 +1006,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="_autosummary/meshed.util.html#meshed.util.funcs_to_digraph">funcs_to_digraph() (in module meshed.util)</a>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.FunctionalOperation">FunctionalOperation (class in meshed.ext.gk)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport.functions">functions (meshed.diagnose.MeshReport attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1183,6 +1199,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    meshed.diagnose
+
+      <ul>
+        <li><a href="_autosummary/meshed.diagnose.html#module-meshed.diagnose">module</a>
+</li>
+      </ul></li>
+      <li>
     meshed.execution
 
       <ul>
@@ -1254,6 +1277,10 @@ window.runMermaid = runMermaid;</script>
         <li><a href="_autosummary/meshed.viz.html#module-meshed.viz">module</a>
 </li>
       </ul></li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport">MeshReport (class in meshed.diagnose)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.Mismatch">Mismatch (class in meshed.diagnose)</a>
+</li>
       <li><a href="_autosummary/meshed.tools.html#meshed.tools.mk_dag_with_ws_funcs">mk_dag_with_ws_funcs() (in module meshed.tools)</a>
 </li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.mk_fnodes_from_fn_factories">mk_fnodes_from_fn_factories() (in module meshed.makers)</a>
@@ -1289,6 +1316,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="_autosummary/meshed.composition.html#module-meshed.composition">meshed.composition</a>
 </li>
         <li><a href="_autosummary/meshed.dag.html#module-meshed.dag">meshed.dag</a>
+</li>
+        <li><a href="_autosummary/meshed.diagnose.html#module-meshed.diagnose">meshed.diagnose</a>
 </li>
         <li><a href="_autosummary/meshed.execution.html#module-meshed.execution">meshed.execution</a>
 </li>
@@ -1339,14 +1368,16 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.NameValidationError">NameValidationError</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.NearMiss">NearMiss (class in meshed.diagnose)</a>
+</li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.Network">Network (class in meshed.ext.gk)</a>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.NetworkOperation">NetworkOperation (class in meshed.ext.gk)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.new_scope">new_scope (meshed.dag.DAG attribute)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.new_scope">new_scope (meshed.dag.DAG attribute)</a>
+</li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.node_kwargs_to_func_node_factory">node_kwargs_to_func_node_factory() (in module meshed.makers)</a>
 </li>
       <li><a href="_autosummary/meshed.base.html#meshed.base.FuncNode.node_validator">node_validator() (meshed.base.FuncNode method)</a>
@@ -1375,6 +1406,8 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.util.html#meshed.util.objects_defined_in_module">objects_defined_in_module() (in module meshed.util)</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport.ok">ok (meshed.diagnose.MeshReport property)</a>
+</li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.on_duplicate_outs">on_duplicate_outs() (meshed.dag.DAG method)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.only_new_duplicate_outs">only_new_duplicate_outs() (in module meshed.dag)</a>
@@ -1383,10 +1416,10 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.Operation">Operation (class in meshed.ext.gk)</a>
 </li>
-      <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.operation">operation (class in meshed.ext.gk)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.operation">operation (class in meshed.ext.gk)</a>
+</li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.optional">optional (class in meshed.ext.gk)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.order_subset_from_list">order_subset_from_list() (in module meshed.dag)</a>
@@ -1471,11 +1504,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.repeated_names">repeated_names() (in module meshed.dag)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.RepeatedNamesWarning">RepeatedNamesWarning</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.util.html#meshed.util.replace_item_in_iterable">replace_item_in_iterable() (in module meshed.util)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.NearMiss.resembles">resembles (meshed.diagnose.NearMiss attribute)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.resolve_callable_bindings">resolve_callable_bindings() (in module meshed.dag)</a>
 </li>
@@ -1501,6 +1536,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.NetworkOperation.set_execution_method">set_execution_method() (meshed.ext.gk.NetworkOperation method)</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.Mismatch.severity">severity (meshed.diagnose.Mismatch attribute)</a>
+</li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.Network.show_layers">show_layers() (meshed.ext.gk.Network method)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.sig">sig (meshed.dag.DAG property)</a>
@@ -1524,6 +1561,8 @@ window.runMermaid = runMermaid;</script>
       <li><a href="_autosummary/meshed.itools.html#meshed.itools.successors">successors() (in module meshed.itools)</a>
 </li>
       <li><a href="_autosummary/meshed.composition.html#meshed.composition.suffix_ids">suffix_ids() (in module meshed.composition)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.MeshReport.suggested_merger">suggested_merger() (meshed.diagnose.MeshReport method)</a>
 </li>
       <li><a href="_autosummary/meshed.base.html#meshed.base.FuncNode.synopsis_string">synopsis_string() (meshed.base.FuncNode method)</a>
 
@@ -1581,6 +1620,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.ValidationError">ValidationError</a>
 </li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.Mismatch.values">values (meshed.diagnose.Mismatch attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.tools.html#meshed.tools.CloudFunctions.values">values() (meshed.tools.CloudFunctions method)</a>
@@ -1596,6 +1637,8 @@ window.runMermaid = runMermaid;</script>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.warn_on_duplicate_outs">warn_on_duplicate_outs() (in module meshed.dag)</a>
+</li>
+      <li><a href="_autosummary/meshed.diagnose.html#meshed.diagnose.NearMiss.where">where (meshed.diagnose.NearMiss attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>

@@ -12,6 +12,7 @@
 - [meshed.components](meshed.components.html.md): Ready-made extraction components for meshed graphs.
 - [meshed.composition](meshed.composition.html.md): Specific use of FuncNode and DAG
 - [meshed.dag](meshed.dag.html.md): Making DAGs
+- [meshed.diagnose](meshed.diagnose.html.md): REPL-time diagnosis of a set of functions you intend to mesh into a DAG (lined#10).
 - [meshed.execution](meshed.execution.html.md): Execution strategies: how a &#96;DAG&#96; runs its func nodes on a scope.
 - [meshed.ext](meshed.ext.html.md): | &#96;gk&#96;   | This module is meant to explore a different representation of a computation graph and a d...
 - [meshed.ext.gk](meshed.ext.gk.html.md): This module is meant to explore a different representation of a computation graph
