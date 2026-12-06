@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=ee523f82"></script>
+    <script src="_static/documentation_options.js?v=4a2abb9b"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.188" />
+  <meta name="docsearch:version" content="0.1.189" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -835,9 +835,11 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG">DAG (class in meshed.dag)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.dag_to_code">dag_to_code() (in module meshed.dag)</a>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.dag_to_code">dag_to_code() (in module meshed.rendering)</a>
 </li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.dag_to_jdict">dag_to_jdict() (in module meshed.makers)</a>
+</li>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering">DagRendering (class in meshed.rendering)</a>
 </li>
       <li><a href="_autosummary/meshed.ext.gk.html#meshed.ext.gk.Data">Data (class in meshed.ext.gk)</a>
 </li>
@@ -857,17 +859,17 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.do_nothing">do_nothing() (in module meshed.slabs)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.dot_digraph">dot_digraph() (meshed.dag.DAG method)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.dot_digraph">dot_digraph() (meshed.rendering.DagRendering method)</a>
 
       <ul>
         <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.Slabs.dot_digraph">(meshed.slabs.Slabs method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.dot_digraph_ascii">dot_digraph_ascii() (meshed.dag.DAG method)</a>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.dot_digraph_ascii">dot_digraph_ascii() (meshed.rendering.DagRendering method)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.dot_digraph_body">dot_digraph_body() (meshed.dag.DAG method)</a>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.dot_digraph_body">dot_digraph_body() (meshed.rendering.DagRendering method)</a>
 </li>
       <li><a href="_autosummary/meshed.base.html#meshed.base.FuncNode.dot_lines">dot_lines() (meshed.base.FuncNode method)</a>
 </li>
@@ -905,10 +907,14 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.ExceptionHandler">ExceptionHandler (class in meshed.slabs)</a>
 </li>
-      <li><a href="_autosummary/meshed.util.html#meshed.util.extra_wraps">extra_wraps() (in module meshed.util)</a>
+      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.execution_strategy">execution_strategy() (meshed.dag.DAG method)</a>
+</li>
+      <li><a href="_autosummary/meshed.execution.html#meshed.execution.ExecutionStrategy">ExecutionStrategy (in module meshed.execution)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.util.html#meshed.util.extra_wraps">extra_wraps() (in module meshed.util)</a>
+</li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.extract_dict">extract_dict() (in module meshed.util)</a>
 </li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.extract_items">extract_items() (in module meshed.util)</a>
@@ -1109,6 +1115,8 @@ window.runMermaid = runMermaid;</script>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.execution.html#meshed.execution.levels">levels() (in module meshed.execution)</a>
+</li>
       <li><a href="_autosummary/meshed.composition.html#meshed.composition.line_with_dag">line_with_dag() (in module meshed.composition)</a>
 </li>
       <li><a href="_autosummary/meshed.makers.html#meshed.makers.lined_dag">lined_dag() (in module meshed.makers)</a>
@@ -1175,6 +1183,13 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
       <li>
+    meshed.execution
+
+      <ul>
+        <li><a href="_autosummary/meshed.execution.html#module-meshed.execution">module</a>
+</li>
+      </ul></li>
+      <li>
     meshed.ext
 
       <ul>
@@ -1200,6 +1215,13 @@ window.runMermaid = runMermaid;</script>
 
       <ul>
         <li><a href="_autosummary/meshed.makers.html#module-meshed.makers">module</a>
+</li>
+      </ul></li>
+      <li>
+    meshed.rendering
+
+      <ul>
+        <li><a href="_autosummary/meshed.rendering.html#module-meshed.rendering">module</a>
 </li>
       </ul></li>
       <li>
@@ -1268,6 +1290,8 @@ window.runMermaid = runMermaid;</script>
 </li>
         <li><a href="_autosummary/meshed.dag.html#module-meshed.dag">meshed.dag</a>
 </li>
+        <li><a href="_autosummary/meshed.execution.html#module-meshed.execution">meshed.execution</a>
+</li>
         <li><a href="_autosummary/meshed.ext.html#module-meshed.ext">meshed.ext</a>
 </li>
         <li><a href="_autosummary/meshed.ext.gk.html#module-meshed.ext.gk">meshed.ext.gk</a>
@@ -1275,6 +1299,8 @@ window.runMermaid = runMermaid;</script>
         <li><a href="_autosummary/meshed.itools.html#module-meshed.itools">meshed.itools</a>
 </li>
         <li><a href="_autosummary/meshed.makers.html#module-meshed.makers">meshed.makers</a>
+</li>
+        <li><a href="_autosummary/meshed.rendering.html#module-meshed.rendering">meshed.rendering</a>
 </li>
         <li><a href="_autosummary/meshed.slabs.html#module-meshed.slabs">meshed.slabs</a>
 </li>
@@ -1417,7 +1443,7 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="_autosummary/meshed.util.html#meshed.util.print_ascii_graph">print_ascii_graph() (in module meshed.util)</a>
 </li>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.print_dag_string">print_dag_string() (in module meshed.dag)</a>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.print_dag_string">print_dag_string() (in module meshed.rendering)</a>
 </li>
       <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.process_item">process_item() (meshed.dag.DAG method)</a>
 </li>
@@ -1504,7 +1530,7 @@ window.runMermaid = runMermaid;</script>
       <ul>
         <li><a href="_autosummary/meshed.base.html#meshed.base.Mesh.synopsis_string">(meshed.base.Mesh method)</a>
 </li>
-        <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.synopsis_string">(meshed.dag.DAG method)</a>
+        <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.synopsis_string">(meshed.rendering.DagRendering method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1513,15 +1539,21 @@ window.runMermaid = runMermaid;</script>
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="_autosummary/meshed.dag.html#meshed.dag.DAG.to_code">to_code() (meshed.dag.DAG method)</a>
+      <li><a href="_autosummary/meshed.execution.html#meshed.execution.threaded_levels">threaded_levels (in module meshed.execution)</a>
+</li>
+      <li><a href="_autosummary/meshed.execution.html#meshed.execution.ThreadedLevels">ThreadedLevels (class in meshed.execution)</a>
+</li>
+      <li><a href="_autosummary/meshed.rendering.html#meshed.rendering.DagRendering.to_code">to_code() (meshed.rendering.DagRendering method)</a>
 </li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.Slabs.to_dag">to_dag() (meshed.slabs.Slabs method)</a>
 </li>
-      <li><a href="_autosummary/meshed.base.html#meshed.base.FuncNode.to_dict">to_dict() (meshed.base.FuncNode method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="_autosummary/meshed.base.html#meshed.base.FuncNode.to_dict">to_dict() (meshed.base.FuncNode method)</a>
+</li>
       <li><a href="_autosummary/meshed.slabs.html#meshed.slabs.Slabs.to_func_nodes">to_func_nodes() (meshed.slabs.Slabs method)</a>
+</li>
+      <li><a href="_autosummary/meshed.execution.html#meshed.execution.topological_order">topological_order() (in module meshed.execution)</a>
 </li>
       <li><a href="_autosummary/meshed.itools.html#meshed.itools.topological_sort">topological_sort() (in module meshed.itools)</a>
 </li>

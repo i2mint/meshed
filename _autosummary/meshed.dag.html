@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=ee523f82"></script>
+    <script src="../_static/documentation_options.js?v=4a2abb9b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,12 +53,12 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="meshed.ext" href="meshed.ext.html" />
+    <link rel="next" title="meshed.execution" href="meshed.execution.html" />
     <link rel="prev" title="meshed.composition" href="meshed.composition.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.188" />
+  <meta name="docsearch:version" content="0.1.189" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -326,12 +326,14 @@
 <li class="toctree-l2"><a class="reference internal" href="meshed.components.html">meshed.components</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.composition.html">meshed.composition</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">meshed.dag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meshed.execution.html">meshed.execution</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="meshed.ext.html">meshed.ext</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="meshed.ext.gk.html">meshed.ext.gk</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.itools.html">meshed.itools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.makers.html">meshed.makers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="meshed.rendering.html">meshed.rendering</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.slabs.html">meshed.slabs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.tools.html">meshed.tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="meshed.util.html">meshed.util</a></li>
@@ -564,56 +566,50 @@ That said it is your responsiblity to use the right policy for your particular c
 <tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.change_value_on_cond" title="meshed.dag.change_value_on_cond"><code class="xref py py-obj docutils literal notranslate"><span class="pre">change_value_on_cond</span></code></a>(d, cond, func)</p></td>
 <td><p>Replace, in place, each value <code class="docutils literal notranslate"><span class="pre">v</span></code> of <code class="docutils literal notranslate"><span class="pre">d</span></code> where <code class="docutils literal notranslate"><span class="pre">cond(k,</span> <span class="pre">v)</span></code> holds with <code class="docutils literal notranslate"><span class="pre">func(v)</span></code>, and return <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.dag_to_code" title="meshed.dag.dag_to_code"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dag_to_code</span></code></a>(dag)</p></td>
-<td><p>Convert a DAG to code.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.dflt_debugger_feedback" title="meshed.dag.dflt_debugger_feedback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dflt_debugger_feedback</span></code></a>(func_node, scope, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.dflt_debugger_feedback" title="meshed.dag.dflt_debugger_feedback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dflt_debugger_feedback</span></code></a>(func_node, scope, ...)</p></td>
 <td><p>Print the step number, func node and scope, then return <code class="docutils literal notranslate"><span class="pre">output</span></code> unchanged (default feedback of <code class="docutils literal notranslate"><span class="pre">DAG.debugger</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.duplicate_outs" title="meshed.dag.duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">duplicate_outs</span></code></a>(func_nodes)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.duplicate_outs" title="meshed.dag.duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">duplicate_outs</span></code></a>(func_nodes)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">{out:</span> <span class="pre">[names</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">func</span> <span class="pre">nodes</span> <span class="pre">writing</span> <span class="pre">to</span> <span class="pre">it]}</span></code>, for the outs written to by more than one func node (the last name is the one whose value is visible).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.duplicate_outs_string" title="meshed.dag.duplicate_outs_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">duplicate_outs_string</span></code></a>(duplicates, *[, dag_name])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.duplicate_outs_string" title="meshed.dag.duplicate_outs_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">duplicate_outs_string</span></code></a>(duplicates, *[, dag_name])</p></td>
 <td><p>Human readable description of a <code class="docutils literal notranslate"><span class="pre">duplicate_outs</span></code> mapping.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.funcnodes_from_pairs" title="meshed.dag.funcnodes_from_pairs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">funcnodes_from_pairs</span></code></a>(pairs)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.funcnodes_from_pairs" title="meshed.dag.funcnodes_from_pairs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">funcnodes_from_pairs</span></code></a>(pairs)</p></td>
 <td><p>Make one mock func node per <code class="docutils literal notranslate"><span class="pre">(arg,</span> <span class="pre">out)</span></code> pair (see <code class="docutils literal notranslate"><span class="pre">mk_mock_funcnode</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.hook_up" title="meshed.dag.hook_up"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hook_up</span></code></a>(func, variables[, output_name])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.hook_up" title="meshed.dag.hook_up"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hook_up</span></code></a>(func, variables[, output_name])</p></td>
 <td><p>Source inputs and write outputs to given variables mapping.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.ignore_duplicate_outs" title="meshed.dag.ignore_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ignore_duplicate_outs</span></code></a>(duplicates, *[, dag_name])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.ignore_duplicate_outs" title="meshed.dag.ignore_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ignore_duplicate_outs</span></code></a>(duplicates, *[, dag_name])</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">on_duplicate_outs</span></code> strategy that says nothing about duplicate outs.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.mk_list_names_unique" title="meshed.dag.mk_list_names_unique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_list_names_unique</span></code></a>(nodes[, exclude_names])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.mk_list_names_unique" title="meshed.dag.mk_list_names_unique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_list_names_unique</span></code></a>(nodes[, exclude_names])</p></td>
 <td><p>List the <code class="docutils literal notranslate"><span class="pre">.name</span></code> of each node, suffixing repeats (and names in <code class="docutils literal notranslate"><span class="pre">exclude_names</span></code>) with <code class="docutils literal notranslate"><span class="pre">__&lt;i&gt;</span></code> so all are distinct.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.mk_mock_funcnode" title="meshed.dag.mk_mock_funcnode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_mock_funcnode</span></code></a>(arg, out)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.mk_mock_funcnode" title="meshed.dag.mk_mock_funcnode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_mock_funcnode</span></code></a>(arg, out)</p></td>
 <td><p>Make a <code class="docutils literal notranslate"><span class="pre">FuncNode</span></code> whose no-op function takes the single parameter <code class="docutils literal notranslate"><span class="pre">arg</span></code> and writes to <code class="docutils literal notranslate"><span class="pre">out</span></code>, named <code class="docutils literal notranslate"><span class="pre">_mock_&lt;arg&gt;_&lt;out&gt;</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.mk_nodes_names_unique" title="meshed.dag.mk_nodes_names_unique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_nodes_names_unique</span></code></a>(nodes)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.mk_nodes_names_unique" title="meshed.dag.mk_nodes_names_unique"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mk_nodes_names_unique</span></code></a>(nodes)</p></td>
 <td><p>Set each node's <code class="docutils literal notranslate"><span class="pre">.name</span></code> in place to the unique names of <code class="docutils literal notranslate"><span class="pre">mk_list_names_unique</span></code> and return <code class="docutils literal notranslate"><span class="pre">nodes</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.modified_func_node" title="meshed.dag.modified_func_node"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modified_func_node</span></code></a>(func_node, **modifications)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.modified_func_node" title="meshed.dag.modified_func_node"><code class="xref py py-obj docutils literal notranslate"><span class="pre">modified_func_node</span></code></a>(func_node, **modifications)</p></td>
 <td><p>Make a new <code class="docutils literal notranslate"><span class="pre">FuncNode</span></code> from <code class="docutils literal notranslate"><span class="pre">func_node</span></code> with some of <code class="docutils literal notranslate"><span class="pre">func</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">bind</span></code> and <code class="docutils literal notranslate"><span class="pre">out</span></code> replaced by <code class="docutils literal notranslate"><span class="pre">modifications</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.named_partial" title="meshed.dag.named_partial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">named_partial</span></code></a>(func, *args[, __name__])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.named_partial" title="meshed.dag.named_partial"><code class="xref py py-obj docutils literal notranslate"><span class="pre">named_partial</span></code></a>(func, *args[, __name__])</p></td>
 <td><p>functools.partial, but with a __name__</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.only_new_duplicate_outs" title="meshed.dag.only_new_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">only_new_duplicate_outs</span></code></a>(strategy, ...)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.only_new_duplicate_outs" title="meshed.dag.only_new_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">only_new_duplicate_outs</span></code></a>(strategy, ...)</p></td>
 <td><p>Wrap an <code class="docutils literal notranslate"><span class="pre">on_duplicate_outs</span></code> strategy so that it is only called for duplications that are NOT already those of <code class="docutils literal notranslate"><span class="pre">known_duplicate_outs</span></code> (the duplications of the dag(s) a new dag is derived from, which were already dealt with when those dags were made).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.order_subset_from_list" title="meshed.dag.order_subset_from_list"><code class="xref py py-obj docutils literal notranslate"><span class="pre">order_subset_from_list</span></code></a>(items, sublist)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.order_subset_from_list" title="meshed.dag.order_subset_from_list"><code class="xref py py-obj docutils literal notranslate"><span class="pre">order_subset_from_list</span></code></a>(items, sublist)</p></td>
 <td><p>Sort <code class="docutils literal notranslate"><span class="pre">sublist</span></code> by the position its elements have in <code class="docutils literal notranslate"><span class="pre">items</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.parametrized_dag_factory" title="meshed.dag.parametrized_dag_factory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parametrized_dag_factory</span></code></a>(dag, param_var_nodes)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.parametrized_dag_factory" title="meshed.dag.parametrized_dag_factory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parametrized_dag_factory</span></code></a>(dag, param_var_nodes)</p></td>
 <td><p>Constructs a factory for sub-DAGs derived from the input DAG, with values of specific 'parameter' variable nodes precomputed and fixed.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.partialized_funcnodes" title="meshed.dag.partialized_funcnodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">partialized_funcnodes</span></code></a>(func_nodes, ...)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.partialized_funcnodes" title="meshed.dag.partialized_funcnodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">partialized_funcnodes</span></code></a>(func_nodes, ...)</p></td>
 <td><p>Yield the func nodes, replacing the function of any node whose parameters include a <code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> name with a partial where those parameters are defaulted and moved last; other nodes are yielded as is.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.print_dag_string" title="meshed.dag.print_dag_string"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_dag_string</span></code></a>(dag[, bind_info])</p></td>
-<td><p>Print <code class="docutils literal notranslate"><span class="pre">dag.synopsis_string(bind_info)</span></code>; the default shows an input as <code class="docutils literal notranslate"><span class="pre">param=var</span></code> only where the two names differ.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.raise_on_duplicate_outs" title="meshed.dag.raise_on_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raise_on_duplicate_outs</span></code></a>(duplicates, *[, ...])</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">on_duplicate_outs</span></code> strategy that raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>.</p></td>
@@ -674,8 +670,8 @@ wants. Bind to the <code class="docutils literal notranslate"><span class="pre">
 
 <dl class="py class">
 <dt class="sig sig-object py" id="meshed.dag.DAG">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">DAG</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_last_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_merge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">functools.partial(&lt;function</span> <span class="pre">parameter_merger&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_annotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'dict'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extract_output_from_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">extract_values&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_duplicate_outs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">warn_on_duplicate_outs&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">DAG</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func_nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_last_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameter_merge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">functools.partial(&lt;function</span> <span class="pre">parameter_merger&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">same_annotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'dict'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extract_output_from_scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">extract_values&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_duplicate_outs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">warn_on_duplicate_outs&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execution_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">topological_order&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="meshed.rendering.html#meshed.rendering.DagRendering" title="meshed.rendering.DagRendering"><code class="xref py py-class docutils literal notranslate"><span class="pre">DagRendering</span></code></a></p>
 <p>A callable graph of functions: root variables in, leaf variables out.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">meshed.dag</span><span class="w"> </span><span class="kn">import</span> <span class="n">DAG</span><span class="p">,</span> <span class="n">Sig</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -1075,59 +1071,21 @@ the <code class="docutils literal notranslate"><span class="pre">feedback</span>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="meshed.dag.DAG.dot_digraph">
-<span class="sig-name descname"><span class="pre">dot_digraph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'box'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_display</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG.dot_digraph"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG.dot_digraph" title="Link to this definition">#</a></dt>
-<dd><p>Make lines for dot (graphviz) specification of DAG</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span> <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">mult</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span> <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span> <span class="k">return</span> <span class="n">mult</span> <span class="o">**</span> <span class="n">a</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">func_nodes</span> <span class="o">=</span> <span class="p">[</span>
-<span class="gp">... </span>    <span class="n">FuncNode</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="s1">'x'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'the_product'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
-<span class="gp">... </span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DAG</span><span class="p">(</span><span class="n">func_nodes</span><span class="p">)</span><span class="o">.</span><span class="n">dot_digraph_body</span><span class="p">())</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="go">'x [label="x" shape="none"]'</span>
+<dt class="sig sig-object py" id="meshed.dag.DAG.execution_strategy">
+<span class="sig-name descname"><span class="pre">execution_strategy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scope</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#meshed.dag.DAG.execution_strategy" title="Link to this definition">#</a></dt>
+<dd><p>Call the func nodes one after the other, in the order given (the DAG’s
+topological order). The default strategy.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">N</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">k</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">call_on_scope</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span> <span class="n">scope</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">;</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">topological_order</span><span class="p">([</span><span class="n">N</span><span class="p">(</span><span class="s1">'a'</span><span class="p">),</span> <span class="n">N</span><span class="p">(</span><span class="s1">'b'</span><span class="p">)],</span> <span class="p">{}))</span>
+<span class="go">['a', 'b']</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="meshed.dag.DAG.dot_digraph_ascii">
-<span class="sig-name descname"><span class="pre">dot_digraph_ascii</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'box'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_display</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG.dot_digraph_ascii"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG.dot_digraph_ascii" title="Link to this definition">#</a></dt>
-<dd><p>Make lines for dot (graphviz) specification of DAG</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span> <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">mult</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span> <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span> <span class="k">return</span> <span class="n">mult</span> <span class="o">**</span> <span class="n">a</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">func_nodes</span> <span class="o">=</span> <span class="p">[</span>
-<span class="gp">... </span>    <span class="n">FuncNode</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="s1">'x'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'the_product'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
-<span class="gp">... </span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DAG</span><span class="p">(</span><span class="n">func_nodes</span><span class="p">)</span><span class="o">.</span><span class="n">dot_digraph_body</span><span class="p">())</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="go">'x [label="x" shape="none"]'</span>
-</pre></div>
-</div>
-<dl class="field-list simple">
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="meshed.dag.DAG.dot_digraph_body">
-<span class="sig-name descname"><span class="pre">dot_digraph_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_lines</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fnode_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'box'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_display</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG.dot_digraph_body"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG.dot_digraph_body" title="Link to this definition">#</a></dt>
-<dd><p>Make lines for dot (graphviz) specification of DAG</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span> <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">mult</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span> <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span> <span class="k">return</span> <span class="n">mult</span> <span class="o">**</span> <span class="n">a</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">func_nodes</span> <span class="o">=</span> <span class="p">[</span>
-<span class="gp">... </span>    <span class="n">FuncNode</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="s1">'x'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">mult</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'the_product'</span><span class="p">),</span> <span class="n">FuncNode</span><span class="p">(</span><span class="n">exp</span><span class="p">)</span>
-<span class="gp">... </span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DAG</span><span class="p">(</span><span class="n">func_nodes</span><span class="p">)</span><span class="o">.</span><span class="n">dot_digraph_body</span><span class="p">())</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="go">'x [label="x" shape="none"]'</span>
-</pre></div>
-</div>
-<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span></p>
+</dd>
 </dl>
 </dd></dl>
 
@@ -1410,23 +1368,6 @@ an assertion, and a side of none of these forms raises <code class="docutils lit
 </dl>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="meshed.dag.DAG.synopsis_string">
-<span class="sig-name descname"><span class="pre">synopsis_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bind_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'var_nodes'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG.synopsis_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG.synopsis_string" title="Link to this definition">#</a></dt>
-<dd><p>Join the <code class="docutils literal notranslate"><span class="pre">synopsis_string</span></code> of every func node, one per line in topological
-order; <code class="docutils literal notranslate"><span class="pre">bind_info</span></code> controls how inputs are shown (see
-<code class="docutils literal notranslate"><span class="pre">FuncNode.synopsis_string</span></code>).</p>
-<dl class="field-list simple">
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="meshed.dag.DAG.to_code">
-<span class="sig-name descname"><span class="pre">to_code</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#DAG.to_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.DAG.to_code" title="Link to this definition">#</a></dt>
-<dd><p>Render the DAG as the source of a function named after the DAG, one <code class="docutils literal notranslate"><span class="pre">out</span> <span class="pre">=</span>
-<span class="pre">node_name(args)</span></code> line per func node (see <code class="docutils literal notranslate"><span class="pre">dag_to_code</span></code>).</p>
-</dd></dl>
-
 </dd></dl>
 
 <dl class="py exception">
@@ -1496,49 +1437,6 @@ a free <code class="docutils literal notranslate"><span class="pre">&lt;func_nam
 <span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">change_value_on_cond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cond</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#change_value_on_cond"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.change_value_on_cond" title="Link to this definition">#</a></dt>
 <dd><p>Replace, in place, each value <code class="docutils literal notranslate"><span class="pre">v</span></code> of <code class="docutils literal notranslate"><span class="pre">d</span></code> where <code class="docutils literal notranslate"><span class="pre">cond(k,</span> <span class="pre">v)</span></code> holds with
 <code class="docutils literal notranslate"><span class="pre">func(v)</span></code>, and return <code class="docutils literal notranslate"><span class="pre">d</span></code>.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="meshed.dag.dag_to_code">
-<span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">dag_to_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dag</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#dag_to_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.dag_to_code" title="Link to this definition">#</a></dt>
-<dd><p>Convert a DAG to code.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">meshed</span><span class="w"> </span><span class="kn">import</span> <span class="n">code_to_dag</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nd">@code_to_dag</span>
-<span class="gp">... </span><span class="k">def</span><span class="w"> </span><span class="nf">dag</span><span class="p">():</span>
-<span class="gp">... </span>    <span class="n">a</span> <span class="o">=</span> <span class="n">func1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">b</span> <span class="o">=</span> <span class="n">func2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">c</span> <span class="o">=</span> <span class="n">func3</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="n">b</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt;</span>
-</pre></div>
-</div>
-<p>Original DAG:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">synopsis_string</span><span class="p">())</span>
-<span class="go">x,y -&gt; func1 -&gt; a</span>
-<span class="go">a,z -&gt; func2 -&gt; b</span>
-<span class="go">a,b -&gt; func3 -&gt; c</span>
-</pre></div>
-</div>
-<p>Generated code using dag_to_code function:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">code</span> <span class="o">=</span> <span class="n">dag_to_code</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
-<span class="go">def dag():</span>
-<span class="go">    a = func1(x, y)</span>
-<span class="go">    b = func2(a, z)</span>
-<span class="go">    c = func3(a, w=b)</span>
-</pre></div>
-</div>
-<p>Test round-trip conversion:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">dag2</span> <span class="o">=</span> <span class="n">code_to_dag</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">dag2</span><span class="o">.</span><span class="n">synopsis_string</span><span class="p">())</span>
-<span class="go">x,y -&gt; func1 -&gt; a</span>
-<span class="go">a,z -&gt; func2 -&gt; b</span>
-<span class="go">a,b -&gt; func3 -&gt; c</span>
-
-<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Verify they're equivalent:</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">dag</span><span class="o">.</span><span class="n">synopsis_string</span><span class="p">()</span> <span class="o">==</span> <span class="n">dag2</span><span class="o">.</span><span class="n">synopsis_string</span><span class="p">()</span>
-<span class="go">True</span>
-</pre></div>
-</div>
 </dd></dl>
 
 <dl class="py function">
@@ -1764,15 +1662,6 @@ moved last; other nodes are yielded as is.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="meshed.dag.print_dag_string">
-<span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">print_dag_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bind_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hybrid'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#print_dag_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.print_dag_string" title="Link to this definition">#</a></dt>
-<dd><p>Print <code class="docutils literal notranslate"><span class="pre">dag.synopsis_string(bind_info)</span></code>; the default shows an input as
-<code class="docutils literal notranslate"><span class="pre">param=var</span></code> only where the two names differ.</p>
-<dl class="field-list simple">
-</dl>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="meshed.dag.raise_on_duplicate_outs">
 <span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">raise_on_duplicate_outs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duplicates</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dag_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#raise_on_duplicate_outs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.raise_on_duplicate_outs" title="Link to this definition">#</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">on_duplicate_outs</span></code> strategy that raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>.</p>
@@ -1863,11 +1752,11 @@ strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
       </div>
     </a>
     <a class="right-next"
-       href="meshed.ext.html"
+       href="meshed.execution.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">meshed.ext</p>
+        <p class="prev-next-title">meshed.execution</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1904,9 +1793,7 @@ strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.ch_funcs"><code class="docutils literal notranslate"><span class="pre">DAG.ch_funcs()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.copy"><code class="docutils literal notranslate"><span class="pre">DAG.copy()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.debugger"><code class="docutils literal notranslate"><span class="pre">DAG.debugger()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.dot_digraph"><code class="docutils literal notranslate"><span class="pre">DAG.dot_digraph()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.dot_digraph_ascii"><code class="docutils literal notranslate"><span class="pre">DAG.dot_digraph_ascii()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.dot_digraph_body"><code class="docutils literal notranslate"><span class="pre">DAG.dot_digraph_body()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.execution_strategy"><code class="docutils literal notranslate"><span class="pre">DAG.execution_strategy()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.extract_output_from_scope"><code class="docutils literal notranslate"><span class="pre">DAG.extract_output_from_scope()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.find_func_node"><code class="docutils literal notranslate"><span class="pre">DAG.find_func_node()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.find_funcs"><code class="docutils literal notranslate"><span class="pre">DAG.find_funcs()</span></code></a></li>
@@ -1923,8 +1810,6 @@ strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.process_item"><code class="docutils literal notranslate"><span class="pre">DAG.process_item()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.sig"><code class="docutils literal notranslate"><span class="pre">DAG.sig</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.src_name_params"><code class="docutils literal notranslate"><span class="pre">DAG.src_name_params()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.synopsis_string"><code class="docutils literal notranslate"><span class="pre">DAG.synopsis_string()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DAG.to_code"><code class="docutils literal notranslate"><span class="pre">DAG.to_code()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.DuplicateOutsWarning"><code class="docutils literal notranslate"><span class="pre">DuplicateOutsWarning</span></code></a></li>
@@ -1934,7 +1819,6 @@ strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.bindings_to_func_node_names"><code class="docutils literal notranslate"><span class="pre">bindings_to_func_node_names()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.call_func"><code class="docutils literal notranslate"><span class="pre">call_func()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.change_value_on_cond"><code class="docutils literal notranslate"><span class="pre">change_value_on_cond()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.dag_to_code"><code class="docutils literal notranslate"><span class="pre">dag_to_code()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.dflt_debugger_feedback"><code class="docutils literal notranslate"><span class="pre">dflt_debugger_feedback()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.duplicate_outs"><code class="docutils literal notranslate"><span class="pre">duplicate_outs()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.duplicate_outs_string"><code class="docutils literal notranslate"><span class="pre">duplicate_outs_string()</span></code></a></li>
@@ -1951,7 +1835,6 @@ strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.order_subset_from_list"><code class="docutils literal notranslate"><span class="pre">order_subset_from_list()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.parametrized_dag_factory"><code class="docutils literal notranslate"><span class="pre">parametrized_dag_factory()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.partialized_funcnodes"><code class="docutils literal notranslate"><span class="pre">partialized_funcnodes()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.print_dag_string"><code class="docutils literal notranslate"><span class="pre">print_dag_string()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.raise_on_duplicate_outs"><code class="docutils literal notranslate"><span class="pre">raise_on_duplicate_outs()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.reorder_on_constraints"><code class="docutils literal notranslate"><span class="pre">reorder_on_constraints()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#meshed.dag.repeated_names"><code class="docutils literal notranslate"><span class="pre">repeated_names()</span></code></a></li>

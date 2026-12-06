@@ -23,9 +23,11 @@ by an adjacency Mapping.
 | [`components`](meshed.components.html.md#module-meshed.components)   | Ready-made extraction components for meshed graphs.                               |
 | [`composition`](meshed.composition.html.md#module-meshed.composition) | Specific use of FuncNode and DAG                                                  |
 | [`dag`](meshed.dag.html.md#module-meshed.dag)                 | Making DAGs                                                                       |
+| [`execution`](meshed.execution.html.md#module-meshed.execution)     | Execution strategies: how a `DAG` runs its func nodes on a scope.                 |
 | [`ext`](meshed.ext.html.md#module-meshed.ext)                 | vendors                                                                           |
 | [`itools`](meshed.itools.html.md#module-meshed.itools)           | Graph operations over adjacency mappings.                                         |
 | [`makers`](meshed.makers.html.md#module-meshed.makers)           | Makers                                                                            |
+| [`rendering`](meshed.rendering.html.md#module-meshed.rendering)     | Rendering a `DAG`: as text, as code, as a dot digraph.                            |
 | [`slabs`](meshed.slabs.html.md#module-meshed.slabs)             | Tools to generate slabs.                                                          |
 | [`tools`](meshed.tools.html.md#module-meshed.tools)             | Tools to work with meshed                                                         |
 | [`util`](meshed.util.html.md#module-meshed.util)               | Function-wrapping, naming, and small data helpers shared across `meshed`.         |

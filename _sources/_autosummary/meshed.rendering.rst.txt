@@ -1,0 +1,19 @@
+meshed.rendering
+================
+
+.. automodule:: meshed.rendering
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      dag_to_code
+      print_dag_string
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      DagRendering
+   

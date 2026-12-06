@@ -12,10 +12,12 @@
 - [meshed.components](meshed.components.html.md): Ready-made extraction components for meshed graphs.
 - [meshed.composition](meshed.composition.html.md): Specific use of FuncNode and DAG
 - [meshed.dag](meshed.dag.html.md): Making DAGs
+- [meshed.execution](meshed.execution.html.md): Execution strategies: how a &#96;DAG&#96; runs its func nodes on a scope.
 - [meshed.ext](meshed.ext.html.md): | &#96;gk&#96;   | This module is meant to explore a different representation of a computation graph and a d...
 - [meshed.ext.gk](meshed.ext.gk.html.md): This module is meant to explore a different representation of a computation graph
 - [meshed.itools](meshed.itools.html.md): Graph operations over adjacency mappings.
 - [meshed.makers](meshed.makers.html.md): This module contains tools to make meshed objects in different ways.
+- [meshed.rendering](meshed.rendering.html.md): Rendering a &#96;DAG&#96;: as text, as code, as a dot digraph.
 - [meshed.slabs](meshed.slabs.html.md): Tools to generate slabs.
 - [meshed.tools](meshed.tools.html.md): Tools to work with meshed
 - [meshed.util](meshed.util.html.md): Function-wrapping, naming, and small data helpers shared across &#96;meshed&#96;.

@@ -16,7 +16,6 @@ meshed.dag
       ch_names
       change_funcs
       change_value_on_cond
-      dag_to_code
       dflt_debugger_feedback
       duplicate_outs
       duplicate_outs_string
@@ -32,7 +31,6 @@ meshed.dag
       order_subset_from_list
       parametrized_dag_factory
       partialized_funcnodes
-      print_dag_string
       raise_on_duplicate_outs
       rename_nodes
       reorder_on_constraints

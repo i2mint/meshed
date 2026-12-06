@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-03T10:20:25Z",
+  "built_at": "2026-12-06T05:20:31Z",
   "package": {
     "name": "meshed",
-    "version": "0.1.188",
+    "version": "0.1.189",
     "display_name": "meshed",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "27316c9b0d8fb77aed96136519998bb3e734b790",
-    "short_commit": "27316c9",
+    "commit": "6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590",
+    "short_commit": "6b0d6a0",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/meshed",
-    "commit_url": "https://github.com/i2mint/meshed/commit/27316c9b0d8fb77aed96136519998bb3e734b790",
+    "commit_url": "https://github.com/i2mint/meshed/commit/6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/meshed",
-    "sha": "27316c9b0d8fb77aed96136519998bb3e734b790",
+    "sha": "6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47084778703",
-    "run_url": "https://github.com/i2mint/meshed/actions/runs/47084778703",
+    "run_id": "47612474487",
+    "run_url": "https://github.com/i2mint/meshed/actions/runs/47612474487",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -55,21 +55,21 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 15,
-    "objects_documented": 266
+    "modules_documented": 17,
+    "objects_documented": 273
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.189",
+    "latest": "0.1.190",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/meshed && cd meshed\ngit checkout 27316c9b0d8fb77aed96136519998bb3e734b790\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/meshed && cd meshed\ngit checkout 6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.188) is behind the latest release on PyPI (0.1.189): `pip install meshed` gives newer code than these docs describe."
+      "The documented version (0.1.189) is behind the latest release on PyPI (0.1.190): `pip install meshed` gives newer code than these docs describe."
     ]
   }
 }

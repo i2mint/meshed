@@ -1,0 +1,26 @@
+meshed.execution
+================
+
+.. automodule:: meshed.execution
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      ExecutionStrategy
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      levels
+      topological_order
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ThreadedLevels
+      threaded_levels
+   

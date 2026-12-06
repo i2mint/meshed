@@ -166,7 +166,6 @@ That said it is your responsiblity to use the right policy for your particular c
 | `ch_names`([func_nodes, renamer, ...])                                                              | Renames variables and functions of a `DAG` or iterable of `FuncNodes`.                                                                                                                                                                                    |
 | `change_funcs`([func_nodes, func_mapping, ...])                                                     | Copy a DAG (or iterable of func nodes) with some of its node functions replaced.                                                                                                                                                                          |
 | [`change_value_on_cond`](#meshed.dag.change_value_on_cond)(d, cond, func)                | Replace, in place, each value `v` of `d` where `cond(k, v)` holds with `func(v)`, and return `d`.                                                                                                                                                         |
-| [`dag_to_code`](#meshed.dag.dag_to_code)(dag)                                   | Convert a DAG to code.                                                                                                                                                                                                                                    |
 | [`dflt_debugger_feedback`](#meshed.dag.dflt_debugger_feedback)(func_node, scope, ...)      | Print the step number, func node and scope, then return `output` unchanged (default feedback of `DAG.debugger`).                                                                                                                                          |
 | [`duplicate_outs`](#meshed.dag.duplicate_outs)(func_nodes)                         | `{out: [names of the func nodes writing to it]}`, for the outs written to by more than one func node (the last name is the one whose value is visible).                                                                                                   |
 | [`duplicate_outs_string`](#meshed.dag.duplicate_outs_string)(duplicates, \*[, dag_name])  | Human readable description of a `duplicate_outs` mapping.                                                                                                                                                                                                 |
@@ -182,7 +181,6 @@ That said it is your responsiblity to use the right policy for your particular c
 | [`order_subset_from_list`](#meshed.dag.order_subset_from_list)(items, sublist)             | Sort `sublist` by the position its elements have in `items`.                                                                                                                                                                                              |
 | [`parametrized_dag_factory`](#meshed.dag.parametrized_dag_factory)(dag, param_var_nodes)     | Constructs a factory for sub-DAGs derived from the input DAG, with values of specific 'parameter' variable nodes precomputed and fixed.                                                                                                                   |
 | [`partialized_funcnodes`](#meshed.dag.partialized_funcnodes)(func_nodes, ...)             | Yield the func nodes, replacing the function of any node whose parameters include a `keyword_defaults` name with a partial where those parameters are defaulted and moved last; other nodes are yielded as is.                                            |
-| [`print_dag_string`](#meshed.dag.print_dag_string)(dag[, bind_info])                 | Print `dag.synopsis_string(bind_info)`; the default shows an input as `param=var` only where the two names differ.                                                                                                                                        |
 | [`raise_on_duplicate_outs`](#meshed.dag.raise_on_duplicate_outs)(duplicates, \*[, ...])     | `on_duplicate_outs` strategy that raises a `ValidationError`.                                                                                                                                                                                             |
 | `rename_nodes`([func_nodes, renamer, ...])                                                          | Renames variables and functions of a `DAG` or iterable of `FuncNodes`.                                                                                                                                                                                    |
 | [`reorder_on_constraints`](#meshed.dag.reorder_on_constraints)(funcnodes, outs)            | Topologically sort `funcnodes` after appending (in place) mock nodes that chain each `outs` element to the next, print the order, and return `(func_nodes, var_nodes)` without the mock nodes.                                                            |
@@ -212,9 +210,9 @@ another func node (its id) instead of to a var node (such as that node’s `out`
 The dag takes it to mean the output of that func node, which is what one usually
 wants. Bind to the `out` instead to silence it. See i2mint/meshed#19.
 
-### *class* meshed.dag.DAG(func_nodes=(), cache_last_scope=True, parameter_merge=functools.partial(<function parameter_merger>, same_kind=True, same_default=True, same_annotation=True), new_scope=<class 'dict'>, name=None, extract_output_from_scope=<function extract_values>, on_duplicate_outs=<function warn_on_duplicate_outs>)
+### *class* meshed.dag.DAG(func_nodes=(), cache_last_scope=True, parameter_merge=functools.partial(<function parameter_merger>, same_kind=True, same_default=True, same_annotation=True), new_scope=<class 'dict'>, name=None, extract_output_from_scope=<function extract_values>, on_duplicate_outs=<function warn_on_duplicate_outs>, execution_strategy=<function topological_order>)
 
-Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+Bases: [`DagRendering`](meshed.rendering.html.md#meshed.rendering.DagRendering)
 
 A callable graph of functions: root variables in, leaf variables out.
 
@@ -622,53 +620,21 @@ the `feedback` outputs of each step in a list, like this:
     scope={'a': 1, 'b': 2, 'c': 3, 'd': 4, 'f': 3, 'g': 12, 'h': 9}
 ```
 
-#### dot_digraph(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+#### execution_strategy(scope)
 
-Make lines for dot (graphviz) specification of DAG
-
-```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
-```
-
-#### dot_digraph_ascii(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
-
-Make lines for dot (graphviz) specification of DAG
+Call the func nodes one after the other, in the order given (the DAG’s
+topological order). The default strategy.
 
 ```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
+>>> class N:
+...     def __init__(self, k): self.k = k
+...     def call_on_scope(self, scope): scope[self.k] = self.k; return self.k
+>>> list(topological_order([N('a'), N('b')], {}))
+['a', 'b']
 ```
 
-#### dot_digraph_body(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
-
-Make lines for dot (graphviz) specification of DAG
-
-```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
-```
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 #### extract_output_from_scope(keys)
 
@@ -918,17 +884,6 @@ The DAG’s `__signature__` (an `i2.Sig`); assigning to it replaces
 
 Generate Parameter instances that are needed to compute `src_names`
 
-#### synopsis_string(bind_info='var_nodes')
-
-Join the `synopsis_string` of every func node, one per line in topological
-order; `bind_info` controls how inputs are shown (see
-`FuncNode.synopsis_string`).
-
-#### to_code()
-
-Render the DAG as the source of a function named after the DAG, one `out =
-node_name(args)` line per func node (see `dag_to_code`).
-
 ### *exception* meshed.dag.DuplicateOutsWarning
 
 Bases: [`UserWarning`](https://docs.python.org/3/builtins/exceptions.html#UserWarning)
@@ -985,54 +940,6 @@ Re-key `kwargs` by each key’s `__name__` and pass the resulting dict to
 
 Replace, in place, each value `v` of `d` where `cond(k, v)` holds with
 `func(v)`, and return `d`.
-
-### meshed.dag.dag_to_code(dag)
-
-Convert a DAG to code.
-
-```pycon
->>> from meshed import code_to_dag
->>> @code_to_dag
-... def dag():
-...     a = func1(x, y)
-...     b = func2(a, z)
-...     c = func3(a, w=b)
->>>
-```
-
-Original DAG:
-
-```pycon
->>> print(dag.synopsis_string())
-x,y -> func1 -> a
-a,z -> func2 -> b
-a,b -> func3 -> c
-```
-
-Generated code using dag_to_code function:
-
-```pycon
->>> code = dag_to_code(dag)
->>> print(code)
-def dag():
-    a = func1(x, y)
-    b = func2(a, z)
-    c = func3(a, w=b)
-```
-
-Test round-trip conversion:
-
-```pycon
->>> dag2 = code_to_dag(code)
->>> print(dag2.synopsis_string())
-x,y -> func1 -> a
-a,z -> func2 -> b
-a,b -> func3 -> c
-
->>> # Verify they're equivalent:
->>> dag.synopsis_string() == dag2.synopsis_string()
-True
-```
 
 ### meshed.dag.dflt_debugger_feedback(func_node, scope, output, step)
 
@@ -1219,11 +1126,6 @@ programming, where initialization arguments are used to set certain fixed values
 Yield the func nodes, replacing the function of any node whose parameters include a
 `keyword_defaults` name with a partial where those parameters are defaulted and
 moved last; other nodes are yielded as is.
-
-### meshed.dag.print_dag_string(dag, bind_info='hybrid')
-
-Print `dag.synopsis_string(bind_info)`; the default shows an input as
-`param=var` only where the two names differ.
 
 ### meshed.dag.raise_on_duplicate_outs(duplicates, , dag_name=None)
 

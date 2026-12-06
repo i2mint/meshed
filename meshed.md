@@ -1,4 +1,4 @@
-> built 2026-12-03 10:20 UTC from 27316c9 (master) · meshed 0.1.188. Details: build_info.json
+> built 2026-12-06 05:20 UTC from 6b0d6a0 (master) · meshed 0.1.189. Details: build_info.json
 
 # index.html.md
 
@@ -1598,7 +1598,6 @@ That said it is your responsiblity to use the right policy for your particular c
 | `ch_names`([func_nodes, renamer, ...])                                                              | Renames variables and functions of a `DAG` or iterable of `FuncNodes`.                                                                                                                                                                                    |
 | `change_funcs`([func_nodes, func_mapping, ...])                                                     | Copy a DAG (or iterable of func nodes) with some of its node functions replaced.                                                                                                                                                                          |
 | [`change_value_on_cond`](_autosummary/meshed.dag.html.md#meshed.dag.change_value_on_cond)(d, cond, func)                | Replace, in place, each value `v` of `d` where `cond(k, v)` holds with `func(v)`, and return `d`.                                                                                                                                                         |
-| [`dag_to_code`](_autosummary/meshed.dag.html.md#meshed.dag.dag_to_code)(dag)                                   | Convert a DAG to code.                                                                                                                                                                                                                                    |
 | [`dflt_debugger_feedback`](_autosummary/meshed.dag.html.md#meshed.dag.dflt_debugger_feedback)(func_node, scope, ...)      | Print the step number, func node and scope, then return `output` unchanged (default feedback of `DAG.debugger`).                                                                                                                                          |
 | [`duplicate_outs`](_autosummary/meshed.dag.html.md#meshed.dag.duplicate_outs)(func_nodes)                         | `{out: [names of the func nodes writing to it]}`, for the outs written to by more than one func node (the last name is the one whose value is visible).                                                                                                   |
 | [`duplicate_outs_string`](_autosummary/meshed.dag.html.md#meshed.dag.duplicate_outs_string)(duplicates, \*[, dag_name])  | Human readable description of a `duplicate_outs` mapping.                                                                                                                                                                                                 |
@@ -1614,7 +1613,6 @@ That said it is your responsiblity to use the right policy for your particular c
 | [`order_subset_from_list`](_autosummary/meshed.dag.html.md#meshed.dag.order_subset_from_list)(items, sublist)             | Sort `sublist` by the position its elements have in `items`.                                                                                                                                                                                              |
 | [`parametrized_dag_factory`](_autosummary/meshed.dag.html.md#meshed.dag.parametrized_dag_factory)(dag, param_var_nodes)     | Constructs a factory for sub-DAGs derived from the input DAG, with values of specific 'parameter' variable nodes precomputed and fixed.                                                                                                                   |
 | [`partialized_funcnodes`](_autosummary/meshed.dag.html.md#meshed.dag.partialized_funcnodes)(func_nodes, ...)             | Yield the func nodes, replacing the function of any node whose parameters include a `keyword_defaults` name with a partial where those parameters are defaulted and moved last; other nodes are yielded as is.                                            |
-| [`print_dag_string`](_autosummary/meshed.dag.html.md#meshed.dag.print_dag_string)(dag[, bind_info])                 | Print `dag.synopsis_string(bind_info)`; the default shows an input as `param=var` only where the two names differ.                                                                                                                                        |
 | [`raise_on_duplicate_outs`](_autosummary/meshed.dag.html.md#meshed.dag.raise_on_duplicate_outs)(duplicates, \*[, ...])     | `on_duplicate_outs` strategy that raises a `ValidationError`.                                                                                                                                                                                             |
 | `rename_nodes`([func_nodes, renamer, ...])                                                          | Renames variables and functions of a `DAG` or iterable of `FuncNodes`.                                                                                                                                                                                    |
 | [`reorder_on_constraints`](_autosummary/meshed.dag.html.md#meshed.dag.reorder_on_constraints)(funcnodes, outs)            | Topologically sort `funcnodes` after appending (in place) mock nodes that chain each `outs` element to the next, print the order, and return `(func_nodes, var_nodes)` without the mock nodes.                                                            |
@@ -1644,9 +1642,9 @@ another func node (its id) instead of to a var node (such as that node’s `out`
 The dag takes it to mean the output of that func node, which is what one usually
 wants. Bind to the `out` instead to silence it. See i2mint/meshed#19.
 
-### *class* meshed.dag.DAG(func_nodes=(), cache_last_scope=True, parameter_merge=functools.partial(<function parameter_merger>, same_kind=True, same_default=True, same_annotation=True), new_scope=<class 'dict'>, name=None, extract_output_from_scope=<function extract_values>, on_duplicate_outs=<function warn_on_duplicate_outs>)
+### *class* meshed.dag.DAG(func_nodes=(), cache_last_scope=True, parameter_merge=functools.partial(<function parameter_merger>, same_kind=True, same_default=True, same_annotation=True), new_scope=<class 'dict'>, name=None, extract_output_from_scope=<function extract_values>, on_duplicate_outs=<function warn_on_duplicate_outs>, execution_strategy=<function topological_order>)
 
-Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+Bases: [`DagRendering`](_autosummary/meshed.rendering.html.md#meshed.rendering.DagRendering)
 
 A callable graph of functions: root variables in, leaf variables out.
 
@@ -2054,53 +2052,21 @@ the `feedback` outputs of each step in a list, like this:
     scope={'a': 1, 'b': 2, 'c': 3, 'd': 4, 'f': 3, 'g': 12, 'h': 9}
 ```
 
-#### dot_digraph(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+#### execution_strategy(scope)
 
-Make lines for dot (graphviz) specification of DAG
-
-```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
-```
-
-#### dot_digraph_ascii(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
-
-Make lines for dot (graphviz) specification of DAG
+Call the func nodes one after the other, in the order given (the DAG’s
+topological order). The default strategy.
 
 ```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
+>>> class N:
+...     def __init__(self, k): self.k = k
+...     def call_on_scope(self, scope): scope[self.k] = self.k; return self.k
+>>> list(topological_order([N('a'), N('b')], {}))
+['a', 'b']
 ```
 
-#### dot_digraph_body(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
-
-Make lines for dot (graphviz) specification of DAG
-
-```pycon
->>> def add(a, b=1): return a + b
->>> def mult(x, y=3): return x * y
->>> def exp(mult, a): return mult ** a
->>> func_nodes = [
-...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
-... ]
->>> lines = list(DAG(func_nodes).dot_digraph_body())
->>> lines[0]
-'x [label="x" shape="none"]'
-```
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 #### extract_output_from_scope(keys)
 
@@ -2350,17 +2316,6 @@ The DAG’s `__signature__` (an `i2.Sig`); assigning to it replaces
 
 Generate Parameter instances that are needed to compute `src_names`
 
-#### synopsis_string(bind_info='var_nodes')
-
-Join the `synopsis_string` of every func node, one per line in topological
-order; `bind_info` controls how inputs are shown (see
-`FuncNode.synopsis_string`).
-
-#### to_code()
-
-Render the DAG as the source of a function named after the DAG, one `out =
-node_name(args)` line per func node (see `dag_to_code`).
-
 ### *exception* meshed.dag.DuplicateOutsWarning
 
 Bases: [`UserWarning`](https://docs.python.org/3/builtins/exceptions.html#UserWarning)
@@ -2417,54 +2372,6 @@ Re-key `kwargs` by each key’s `__name__` and pass the resulting dict to
 
 Replace, in place, each value `v` of `d` where `cond(k, v)` holds with
 `func(v)`, and return `d`.
-
-### meshed.dag.dag_to_code(dag)
-
-Convert a DAG to code.
-
-```pycon
->>> from meshed import code_to_dag
->>> @code_to_dag
-... def dag():
-...     a = func1(x, y)
-...     b = func2(a, z)
-...     c = func3(a, w=b)
->>>
-```
-
-Original DAG:
-
-```pycon
->>> print(dag.synopsis_string())
-x,y -> func1 -> a
-a,z -> func2 -> b
-a,b -> func3 -> c
-```
-
-Generated code using dag_to_code function:
-
-```pycon
->>> code = dag_to_code(dag)
->>> print(code)
-def dag():
-    a = func1(x, y)
-    b = func2(a, z)
-    c = func3(a, w=b)
-```
-
-Test round-trip conversion:
-
-```pycon
->>> dag2 = code_to_dag(code)
->>> print(dag2.synopsis_string())
-x,y -> func1 -> a
-a,z -> func2 -> b
-a,b -> func3 -> c
-
->>> # Verify they're equivalent:
->>> dag.synopsis_string() == dag2.synopsis_string()
-True
-```
 
 ### meshed.dag.dflt_debugger_feedback(func_node, scope, output, step)
 
@@ -2652,11 +2559,6 @@ Yield the func nodes, replacing the function of any node whose parameters includ
 `keyword_defaults` name with a partial where those parameters are defaulted and
 moved last; other nodes are yielded as is.
 
-### meshed.dag.print_dag_string(dag, bind_info='hybrid')
-
-Print `dag.synopsis_string(bind_info)`; the default shows an input as
-`param=var` only where the two names differ.
-
 ### meshed.dag.raise_on_duplicate_outs(duplicates, , dag_name=None)
 
 `on_duplicate_outs` strategy that raises a `ValidationError`.
@@ -2712,6 +2614,114 @@ This is the default `on_duplicate_outs` strategy of `DAG`. Use
 `ignore_duplicate_outs`, `raise_on_duplicate_outs`, or any callable of your
 own (taking `(duplicates, *, dag_name=None)`) to change that. Note that a
 strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
+
+
+# _autosummary/meshed.execution.html.md
+
+# meshed.execution
+
+Execution strategies: how a `DAG` runs its func nodes on a scope.
+
+A strategy is a callable `(func_nodes, scope) -> iterator of outputs`: it calls every
+func node on the scope (each reads its arguments from it and writes its output into it)
+and yields each output as it is computed. `DAG(..., execution_strategy=...)` takes one;
+the default, [`topological_order()`](_autosummary/meshed.execution.html.md#meshed.execution.topological_order), is what a `DAG` always did: the nodes, one
+after the other, in the topological order the DAG stored them in.
+
+```pycon
+>>> from meshed import DAG
+>>> def f(a): return a + 1
+>>> def g(a): return a * 2
+>>> def h(f, g): return f + g
+>>> DAG([f, g, h], execution_strategy=threaded_levels())(3)
+10
+```
+
+### Module Attributes
+
+| [`ExecutionStrategy`](_autosummary/meshed.execution.html.md#meshed.execution.ExecutionStrategy)   | call each node on the scope, yield each output.   |
+|----------------------------------------------------------------------|---------------------------------------------------|
+
+### Functions
+
+| [`levels`](_autosummary/meshed.execution.html.md#meshed.execution.levels)(func_nodes)                   | Group func nodes into levels: the nodes of a level depend only on earlier levels, so they can run at the same time.   |
+|---------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| [`topological_order`](_autosummary/meshed.execution.html.md#meshed.execution.topological_order)(func_nodes, scope) | Call the func nodes one after the other, in the order given (the DAG's topological order).                            |
+
+### Classes
+
+| [`ThreadedLevels`](_autosummary/meshed.execution.html.md#meshed.execution.ThreadedLevels)([max_workers])   | A strategy that runs the nodes of each level (see [`levels()`](_autosummary/meshed.execution.html.md#meshed.execution.levels)) in threads.   |
+|----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| [`threaded_levels`](_autosummary/meshed.execution.html.md#meshed.execution.threaded_levels)                 |                                                                                                                            |
+
+### meshed.execution.ExecutionStrategy
+
+call each node on the scope, yield each output.
+
+* **Type:**
+  `(func_nodes, scope) -> outputs`
+
+alias of [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)], [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)], [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
+
+### *class* meshed.execution.ThreadedLevels(max_workers=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A strategy that runs the nodes of each level (see [`levels()`](_autosummary/meshed.execution.html.md#meshed.execution.levels)) in threads.
+
+Useful when the functions wait (I/O, a service); for pure Python computation the GIL
+gives no speedup. The scope must tolerate writes from several threads (a `dict`
+does).
+
+- Each yielded output stands for a whole level: the outputs of a level come, in the
+  nodes’ order, once every node of it has finished, so the scope is consistent at
+  every yield (stepping with `call_on_scope_iteratively` goes level by level).
+- If nodes of a level fail, the others of that level still finish, then the first
+  failure in node order is raised; the scope then holds that level’s other outputs.
+- It relies on the nodes being in the DAG’s topological order with callable binds
+  resolved to names, as a `DAG` stores them: it is a strategy for a `DAG`, not
+  for an arbitrary list of nodes.
+- Each (nested) DAG with this strategy opens its own pool per call.
+
+Instances compare by value and can be pickled.
+
+### meshed.execution.levels(func_nodes)
+
+Group func nodes into levels: the nodes of a level depend only on earlier levels,
+so they can run at the same time. A node that writes a variable an earlier node also
+writes comes after it (the later write wins, as in sequential order).
+
+```pycon
+>>> from meshed import FuncNode
+>>> nodes = [FuncNode(lambda a: a, name='f', out='f'),
+...          FuncNode(lambda a: a, name='g', out='g'),
+...          FuncNode(lambda f, g: f + g, name='h', out='h')]
+>>> [[n.out for n in level] for level in levels(nodes)]
+[['f', 'g'], ['h']]
+```
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]]
+
+### meshed.execution.threaded_levels
+
+alias of [`ThreadedLevels`](_autosummary/meshed.execution.html.md#meshed.execution.ThreadedLevels)
+
+### meshed.execution.topological_order(func_nodes, scope)
+
+Call the func nodes one after the other, in the order given (the DAG’s
+topological order). The default strategy.
+
+```pycon
+>>> class N:
+...     def __init__(self, k): self.k = k
+...     def call_on_scope(self, scope): scope[self.k] = self.k; return self.k
+>>> list(topological_order([N('a'), N('b')], {}))
+['a', 'b']
+```
+
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
 
 # _autosummary/meshed.ext.gk.html.md
@@ -3031,9 +3041,11 @@ by an adjacency Mapping.
 | [`components`](_autosummary/meshed.components.html.md#module-meshed.components)   | Ready-made extraction components for meshed graphs.                               |
 | [`composition`](_autosummary/meshed.composition.html.md#module-meshed.composition) | Specific use of FuncNode and DAG                                                  |
 | [`dag`](_autosummary/meshed.dag.html.md#module-meshed.dag)                 | Making DAGs                                                                       |
+| [`execution`](_autosummary/meshed.execution.html.md#module-meshed.execution)     | Execution strategies: how a `DAG` runs its func nodes on a scope.                 |
 | [`ext`](_autosummary/meshed.ext.html.md#module-meshed.ext)                 | vendors                                                                           |
 | [`itools`](_autosummary/meshed.itools.html.md#module-meshed.itools)           | Graph operations over adjacency mappings.                                         |
 | [`makers`](_autosummary/meshed.makers.html.md#module-meshed.makers)           | Makers                                                                            |
+| [`rendering`](_autosummary/meshed.rendering.html.md#module-meshed.rendering)     | Rendering a `DAG`: as text, as code, as a dot digraph.                            |
 | [`slabs`](_autosummary/meshed.slabs.html.md#module-meshed.slabs)             | Tools to generate slabs.                                                          |
 | [`tools`](_autosummary/meshed.tools.html.md#module-meshed.tools)             | Tools to work with meshed                                                         |
 | [`util`](_autosummary/meshed.util.html.md#module-meshed.util)               | Function-wrapping, naming, and small data helpers shared across `meshed`.         |
@@ -4153,6 +4165,151 @@ alpha,echo -> golf -> foxtrot
 
 * **Return type:**
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`FuncNode`](_autosummary/meshed.base.html.md#meshed.base.FuncNode)]
+
+
+# _autosummary/meshed.rendering.html.md
+
+# meshed.rendering
+
+Rendering a `DAG`: as text, as code, as a dot digraph.
+
+The methods live in [`DagRendering`](_autosummary/meshed.rendering.html.md#meshed.rendering.DagRendering), a mixin that [`meshed.dag.DAG`](_autosummary/meshed.dag.html.md#meshed.dag.DAG)
+inherits, so `dag.synopsis_string()`, `dag.dot_digraph()` and friends are
+unchanged; `dag_to_code` and `print_dag_string` are re-exported by
+`meshed.dag`. Nothing here imports `meshed.dag`: a renderer only needs what a dag
+exposes (`func_nodes`, `name`).
+
+### Functions
+
+| [`dag_to_code`](_autosummary/meshed.rendering.html.md#meshed.rendering.dag_to_code)(dag)                   | Convert a DAG to code.                                                                                             |
+|-------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| [`print_dag_string`](_autosummary/meshed.rendering.html.md#meshed.rendering.print_dag_string)(dag[, bind_info]) | Print `dag.synopsis_string(bind_info)`; the default shows an input as `param=var` only where the two names differ. |
+
+### Classes
+
+| [`DagRendering`](_autosummary/meshed.rendering.html.md#meshed.rendering.DagRendering)()   | The ways to show a DAG: text, code, dot.   |
+|-------------------------------------------------------------------|--------------------------------------------|
+
+### *class* meshed.rendering.DagRendering
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The ways to show a DAG: text, code, dot. Mixed into `meshed.dag.DAG`.
+
+#### dot_digraph(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+
+Make lines for dot (graphviz) specification of DAG
+
+```pycon
+>>> from meshed import DAG, FuncNode
+>>> def add(a, b=1): return a + b
+>>> def mult(x, y=3): return x * y
+>>> def exp(mult, a): return mult ** a
+>>> func_nodes = [
+...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
+... ]
+>>> lines = list(DAG(func_nodes).dot_digraph_body())
+>>> lines[0]
+'x [label="x" shape="none"]'
+```
+
+#### dot_digraph_ascii(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+
+Make lines for dot (graphviz) specification of DAG
+
+```pycon
+>>> from meshed import DAG, FuncNode
+>>> def add(a, b=1): return a + b
+>>> def mult(x, y=3): return x * y
+>>> def exp(mult, a): return mult ** a
+>>> func_nodes = [
+...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
+... ]
+>>> lines = list(DAG(func_nodes).dot_digraph_body())
+>>> lines[0]
+'x [label="x" shape="none"]'
+```
+
+#### dot_digraph_body(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+
+Make lines for dot (graphviz) specification of DAG
+
+```pycon
+>>> from meshed import DAG, FuncNode
+>>> def add(a, b=1): return a + b
+>>> def mult(x, y=3): return x * y
+>>> def exp(mult, a): return mult ** a
+>>> func_nodes = [
+...     FuncNode(add, out='x'), FuncNode(mult, name='the_product'), FuncNode(exp)
+... ]
+>>> lines = list(DAG(func_nodes).dot_digraph_body())
+>>> lines[0]
+'x [label="x" shape="none"]'
+```
+
+#### synopsis_string(bind_info='var_nodes')
+
+Join the `synopsis_string` of every func node, one per line in topological
+order; `bind_info` controls how inputs are shown (see
+`FuncNode.synopsis_string`).
+
+#### to_code()
+
+Render the DAG as the source of a function named after the DAG, one `out =
+node_name(args)` line per func node (see `dag_to_code`).
+
+### meshed.rendering.dag_to_code(dag)
+
+Convert a DAG to code.
+
+```pycon
+>>> from meshed import code_to_dag
+>>> @code_to_dag
+... def dag():
+...     a = func1(x, y)
+...     b = func2(a, z)
+...     c = func3(a, w=b)
+>>>
+```
+
+Original DAG:
+
+```pycon
+>>> print(dag.synopsis_string())
+x,y -> func1 -> a
+a,z -> func2 -> b
+a,b -> func3 -> c
+```
+
+Generated code using dag_to_code function:
+
+```pycon
+>>> code = dag_to_code(dag)
+>>> print(code)
+def dag():
+    a = func1(x, y)
+    b = func2(a, z)
+    c = func3(a, w=b)
+```
+
+Test round-trip conversion:
+
+```pycon
+>>> dag2 = code_to_dag(code)
+>>> print(dag2.synopsis_string())
+x,y -> func1 -> a
+a,z -> func2 -> b
+a,b -> func3 -> c
+
+>>> # Verify they're equivalent:
+>>> dag.synopsis_string() == dag2.synopsis_string()
+True
+```
+
+### meshed.rendering.print_dag_string(dag, bind_info='hybrid')
+
+Print `dag.synopsis_string(bind_info)`; the default shows an input as
+`param=var` only where the two names differ.
 
 
 # _autosummary/meshed.slabs.html.md
@@ -5786,18 +5943,18 @@ Display `graph` (a networkx graph) in a notebook with ipywidgets controls (needs
 
 # About this build
 
-This documentation was built on **2026-12-03 10:20 UTC** from commit <a href="https://github.com/i2mint/meshed/commit/27316c9b0d8fb77aed96136519998bb3e734b790"><code>27316c9</code></a> on branch <code>master</code>, for **meshed 0.1.188** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-06 05:20 UTC** from commit <a href="https://github.com/i2mint/meshed/commit/6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590"><code>6b0d6a0</code></a> on branch <code>master</code>, for **meshed 0.1.189** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.188) is behind the latest release on PyPI (0.1.189): `pip install meshed` gives newer code than these docs describe.
+- The documented version (0.1.189) is behind the latest release on PyPI (0.1.190): `pip install meshed` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/meshed/commit/27316c9b0d8fb77aed96136519998bb3e734b790"><code>27316c9b0d8fb77aed96136519998bb3e734b790</code></a> |
+| Commit              | <a href="https://github.com/i2mint/meshed/commit/6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590"><code>6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -5808,15 +5965,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/meshed</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/meshed/actions/runs/47084778703">47084778703</a>        |
+| Run          | <a href="https://github.com/i2mint/meshed/actions/runs/47612474487">47612474487</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>27316c9b0d8fb77aed96136519998bb3e734b790</code> (in the history of the built commit) |
+| Event commit | <code>6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -5835,14 +5992,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/meshed/0.1.189/">0.1.189</a>, newer than the documented version (0.1.188).
+Latest release: <a href="https://pypi.org/project/meshed/0.1.190/">0.1.190</a>, newer than the documented version (0.1.189).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/meshed && cd meshed
-git checkout 27316c9b0d8fb77aed96136519998bb3e734b790
-pip install "epythet==0.2.25"
+git checkout 6b0d6a0322bf92c1ad1c9b66c7ca6bdbd9a7c590
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
