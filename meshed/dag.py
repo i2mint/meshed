@@ -906,7 +906,8 @@ class DAG(DagRendering):
         return scope
 
     def _call_func_nodes_on_scope_gen(self, scope):
-        """Loop over ``func_nodes`` yielding ``func_node.call_on_scope(scope)``."""
+        """Run the ``func_nodes`` on ``scope`` with ``execution_strategy``, yielding what it yields
+        (by default each func node's output, in order)."""
         yield from self.execution_strategy(self.func_nodes, scope)
 
     def _call_func_nodes_on_scope(self, scope):

@@ -17,7 +17,8 @@ after the other, in the topological order the DAG stored them in.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator, MutableMapping
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
+from dataclasses import dataclass
 from typing import Any
 
 #: ``(func_nodes, scope) -> outputs``: call each node on the scope, yield each output.
@@ -66,17 +67,37 @@ def levels(func_nodes: Iterable[Any]) -> list[list[Any]]:
     return grouped
 
 
-def threaded_levels(max_workers: int | None = None) -> ExecutionStrategy:
+@dataclass(frozen=True)
+class ThreadedLevels:
     """A strategy that runs the nodes of each level (see :func:`levels`) in threads.
 
     Useful when the functions wait (I/O, a service); for pure Python computation the GIL
-    gives no speedup. A level's outputs are yielded in the nodes' order once the level
-    is done. The scope must tolerate writes from several threads (a ``dict`` does).
+    gives no speedup. The scope must tolerate writes from several threads (a ``dict``
+    does).
+
+    - Each yielded output stands for a whole level: the outputs of a level come, in the
+      nodes' order, once every node of it has finished, so the scope is consistent at
+      every yield (stepping with ``call_on_scope_iteratively`` goes level by level).
+    - If nodes of a level fail, the others of that level still finish, then the first
+      failure in node order is raised; the scope then holds that level's other outputs.
+    - It relies on the nodes being in the DAG's topological order with callable binds
+      resolved to names, as a ``DAG`` stores them: it is a strategy for a ``DAG``, not
+      for an arbitrary list of nodes.
+    - Each (nested) DAG with this strategy opens its own pool per call.
+
+    Instances compare by value and can be pickled.
     """
 
-    def strategy(func_nodes, scope):
-        with ThreadPoolExecutor(max_workers=max_workers) as pool:
-            for level in levels(func_nodes):
-                yield from pool.map(lambda node: node.call_on_scope(scope), level)
+    max_workers: int | None = None
 
-    return strategy
+    def __call__(self, func_nodes, scope):
+        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+            for level in levels(func_nodes):
+                futures = [pool.submit(node.call_on_scope, scope) for node in level]
+                wait(futures)
+                yield from (future.result() for future in futures)
+
+
+threaded_levels = (
+    ThreadedLevels  # the factory spelling: ``threaded_levels(max_workers=4)``
+)
