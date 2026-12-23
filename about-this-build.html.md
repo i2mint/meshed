@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-23 15:06 UTC** from commit fcf27c5 on branch master, for **meshed 0.1.192** (from pyproject.toml).
+This documentation was built on **2026-12-23 15:35 UTC** from commit 4279388 on branch master, for **meshed 0.1.193** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,7 +9,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | fcf27c5937a2d885e1c039ec49163492e3fcb976 |
+| Commit              | 42793882ad47805fccb9e15256d72b507a7db8d4 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -20,15 +20,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/meshed                                                                 |
-| Run          | 51363720939                                                                   |
+| Run          | 51369945057                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | fcf27c5937a2d885e1c039ec49163492e3fcb976 (in the history of the built commit) |
+| Event commit | 42793882ad47805fccb9e15256d72b507a7db8d4 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.28  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +47,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.192, the same as the documented version.
+Latest release: 0.1.193, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/meshed && cd meshed
-git checkout fcf27c5937a2d885e1c039ec49163492e3fcb976
-pip install "epythet==0.2.26"
+git checkout 42793882ad47805fccb9e15256d72b507a7db8d4
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
