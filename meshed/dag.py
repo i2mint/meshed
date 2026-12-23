@@ -147,6 +147,7 @@ That said it is your responsiblity to use the right policy for your particular c
 from functools import partial, wraps, cached_property
 from collections import Counter, defaultdict
 
+import dataclasses
 from dataclasses import dataclass, field
 from itertools import chain
 from operator import attrgetter, eq
@@ -1092,13 +1093,16 @@ class DAG(DagRendering):
             known.update(duplicate_outs(getattr(source, "func_nodes", source)))
         return only_new_duplicate_outs(self.on_duplicate_outs, known)
 
+    def _derived(self, func_nodes, **changes) -> "DAG":
+        """A new DAG of this type with ``func_nodes`` and every other setting of this
+        one (``cache_last_scope``, ``parameter_merge``, ``new_scope``, ``name``...),
+        ``changes`` overriding some. Every DAG made from this one is made here."""
+        return dataclasses.replace(self, func_nodes=func_nodes, **changes)
+
     def _getitem(self, item):
-        return DAG(
-            func_nodes=self._ordered_subgraph_nodes(item),
-            cache_last_scope=self.cache_last_scope,
-            parameter_merge=self.parameter_merge,
+        return self._derived(
+            self._ordered_subgraph_nodes(item),
             on_duplicate_outs=self._derived_on_duplicate_outs(),
-            execution_strategy=self.execution_strategy,
         )
 
     def _ordered_subgraph_nodes(self, item):
@@ -1182,13 +1186,9 @@ class DAG(DagRendering):
             # we don't really care about kind, so:
             ignore_kind=True,
         )
-        # TODO: mk_instance: What about other init args (cache_last_scope, ...)?
-        mk_instance = type(self)
         func_nodes = partialized_funcnodes(self, **keyword_dflts)
-        new_dag = mk_instance(
-            func_nodes,
-            on_duplicate_outs=self._derived_on_duplicate_outs(),
-            execution_strategy=self.execution_strategy,
+        new_dag = self._derived(
+            func_nodes, on_duplicate_outs=self._derived_on_duplicate_outs()
         )
         if _remove_bound_arguments:
             new_sig = Sig(new_dag).remove_names(list(keyword_dflts))
@@ -1487,7 +1487,6 @@ class DAG(DagRendering):
             self, func_mapping=func_mapping, ch_func_node_func=ch_func_node_func
         )
         new_dag.on_duplicate_outs = self._derived_on_duplicate_outs()
-        new_dag.execution_strategy = self.execution_strategy
         return new_dag
 
         # _validate_func_mapping(func_mapping, self)
@@ -1632,10 +1631,9 @@ class DAG(DagRendering):
         # (thinkg list addition versus set addition for example), so instead we write
         # the explicit code:
         other_func_nodes = self._prepare_other_for_addition(other)
-        return DAG(
+        return self._derived(
             other_func_nodes + list(self.func_nodes),
             on_duplicate_outs=self._derived_on_duplicate_outs(other_func_nodes),
-            execution_strategy=self.execution_strategy,
         )
 
     def __add__(self, other):
@@ -1651,11 +1649,10 @@ class DAG(DagRendering):
         ([1, 2, 3], (1, 2, 3))
         """
         other_func_nodes = self._prepare_other_for_addition(other)
-        return DAG(
+        return self._derived(
             list(self.func_nodes) + other_func_nodes,
             # a union can *create* a duplication: only those are worth reporting
             on_duplicate_outs=self._derived_on_duplicate_outs(other_func_nodes),
-            execution_strategy=self.execution_strategy,
         )
 
     def copy(self, renamer=numbered_suffix_renamer):
@@ -1673,11 +1670,10 @@ class DAG(DagRendering):
         a_1,b_1 -> f__1 -> f_1
         f_1,c_1 -> g__1 -> g_1
         """
-        return DAG(
+        return self._derived(
             ch_names(self.func_nodes, renamer=renamer),
             # a renamer could collapse two outs into one: that would be new
             on_duplicate_outs=self._derived_on_duplicate_outs(),
-            execution_strategy=self.execution_strategy,
         )
 
     def add_edge(self, from_node, to_node, to_param=None):
@@ -1790,14 +1786,13 @@ class DAG(DagRendering):
         new_bind = new_to_node_dict["bind"].copy()
         new_bind[to_param] = from_node.out  # this is the actual edge creation
         new_to_node = FuncNode.from_dict(dict(new_to_node_dict, bind=new_bind))
-        return DAG(
+        return self._derived(
             replace_item_in_iterable(
                 self.func_nodes,
                 condition=lambda x: x == to_node,
                 replacement=lambda x: new_to_node,
             ),
             on_duplicate_outs=self._derived_on_duplicate_outs(),
-            execution_strategy=self.execution_strategy,
         )
 
     # TODO: There are optimization and pre-validation opportunities here!
@@ -2201,7 +2196,7 @@ def ch_funcs(
             fn,
             func,
         )
-        return DAG(
+        return dag._derived(
             replace_item_in_iterable(
                 dag.func_nodes,
                 condition=condition,
@@ -2211,7 +2206,12 @@ def ch_funcs(
         )
 
     with _quiet_repeated_names():
-        new_dag = DAG(func_nodes, on_duplicate_outs=ignore_duplicate_outs)
+        if isinstance(func_nodes, DAG):  # keep its settings
+            new_dag = func_nodes._derived(
+                func_nodes.func_nodes, on_duplicate_outs=ignore_duplicate_outs
+            )
+        else:
+            new_dag = DAG(func_nodes, on_duplicate_outs=ignore_duplicate_outs)
     for key, func in func_mapping.items():
         new_dag = ch_func(new_dag, key, func)
     return new_dag
@@ -2338,7 +2338,7 @@ def ch_names(
     ['f_copy', 'g_copy', 'h_copy']
     """
     if isinstance(func_nodes, DAG):
-        egress = DAG
+        egress = func_nodes._derived  # a DAG keeps its settings
     else:
         egress = list
     renamer = renamer or numbered_suffix_renamer
