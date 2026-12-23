@@ -1096,7 +1096,10 @@ class DAG(DagRendering):
     def _derived(self, func_nodes, **changes) -> "DAG":
         """A new DAG of this type with ``func_nodes`` and every other setting of this
         one (``cache_last_scope``, ``parameter_merge``, ``new_scope``, ``name``...),
-        ``changes`` overriding some. Every DAG made from this one is made here."""
+        ``changes`` overriding some. Every DAG made from this one is made here, so
+        the settings must also suit its parts and renamed copies (an output function
+        reading a leaf by name fails on a slice without it); in a union (``+``) the
+        left DAG's settings win."""
         return dataclasses.replace(self, func_nodes=func_nodes, **changes)
 
     def _getitem(self, item):
@@ -1963,7 +1966,15 @@ def parametrized_dag_factory(dag: DAG, param_var_nodes: str | Iterable[str]):
         param_var_nodes = param_var_nodes.split()
     # The dag is split into two parts:
     #   Part whose role it is to compute the param_var_nodes from root nodes
-    param_dag = dag[:param_var_nodes]
+    # (only its scope is used: it keeps the dag's settings but must cache the scope,
+    # and its output, which the dag's output function may not know how to make, is
+    # thrown away)
+    param_dag = dag._derived(
+        dag._ordered_subgraph_nodes(slice(None, param_var_nodes)),
+        on_duplicate_outs=dag._derived_on_duplicate_outs(),
+        extract_output_from_scope=extract_values,
+        cache_last_scope=True,
+    )
     #   Part that computes the rest based on these (and remaining root nodes)
     computation_dag = dag[param_var_nodes:]
     # Get the intersection of the two parts on the var nodes
@@ -2338,7 +2349,10 @@ def ch_names(
     ['f_copy', 'g_copy', 'h_copy']
     """
     if isinstance(func_nodes, DAG):
-        egress = func_nodes._derived  # a DAG keeps its settings
+        egress = partial(  # a DAG keeps its settings
+            func_nodes._derived,
+            on_duplicate_outs=func_nodes._derived_on_duplicate_outs(),
+        )
     else:
         egress = list
     renamer = renamer or numbered_suffix_renamer

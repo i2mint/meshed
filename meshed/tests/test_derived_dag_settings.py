@@ -62,3 +62,28 @@ def test_derived_dag_keeps_the_settings(derive):
     assert type(derived) is DAG
     for setting, value in SETTINGS.items():
         assert getattr(derived, setting) == value, setting
+
+
+def test_derived_dag_uses_the_settings():
+    sliced = _dag()["a":"f"]
+    assert sliced(1) == ("extracted", ("f",))  # the output function, not the default
+    assert sliced.__name__ == "mine"
+
+
+def test_parametrized_dag_factory_with_an_output_function_reading_a_leaf():
+    from meshed.dag import parametrized_dag_factory
+
+    def criss(aa, aaa):
+        return aa + aaa
+
+    def apple(criss, bb):
+        return criss * bb
+
+    for cache_last_scope in (True, False):
+        dag = DAG(
+            [criss, apple],
+            extract_output_from_scope=lambda scope, var_nodes: scope["apple"],
+            cache_last_scope=cache_last_scope,
+        )
+        factory = parametrized_dag_factory(dag, "criss")
+        assert factory(aa=1, aaa=2)(bb=3) == 9
