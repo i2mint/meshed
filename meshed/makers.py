@@ -261,7 +261,7 @@ def parse_body(body, *, body_index=None):
         return parse_assignment(new_assign)
     elif isinstance(body, ast.Return):
         return None  # ignore  # TODO: Would like to actually use this
-    elif isinstance(body, ast.Expr) and isinstance(body.value, (ast.Str, ast.Constant)):
+    elif isinstance(body, ast.Expr) and isinstance(body.value, ast.Constant):
         return None  # ignore  # TODO: Would like to actually use this
     else:
         return _error_handler(body)
