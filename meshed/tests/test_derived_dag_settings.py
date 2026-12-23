@@ -82,8 +82,26 @@ def test_parametrized_dag_factory_with_an_output_function_reading_a_leaf():
     for cache_last_scope in (True, False):
         dag = DAG(
             [criss, apple],
-            extract_output_from_scope=lambda scope, var_nodes: scope["apple"],
+            extract_output_from_scope=lambda scope, var_nodes: ("out", scope["apple"]),
             cache_last_scope=cache_last_scope,
         )
         factory = parametrized_dag_factory(dag, "criss")
-        assert factory(aa=1, aaa=2)(bb=3) == 9
+        assert factory(aa=1, aaa=2)(bb=3) == ("out", 9)
+
+
+def test_ch_names_reports_only_new_duplicate_outs():
+    from meshed import FuncNode
+
+    calls = []
+
+    def count(duplicates, *, dag_name=None):
+        calls.append(duplicates)
+
+    def other(a):
+        return a
+
+    # two nodes write 'f': reported once, when the dag is made
+    dag = DAG([f, FuncNode(other, out="f", name="other")], on_duplicate_outs=count)
+    assert len(calls) == 1
+    ch_names(dag, renamer="_r")  # the same duplication, renamed: not new
+    assert len(calls) == 1
