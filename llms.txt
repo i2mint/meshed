@@ -2,31 +2,30 @@
 
 > Link functions up into callable objects
 
-
 ## Pages
 
 - [meshed](index.html.md): Wire plain Python functions into a DAG by matching parameter names to the names of other functions, ...
-- [API reference](api.html.md): | &#96;meshed&#96;   | &#96;meshed&#96; contains a set of tools that allow the developer to provide a collection of ...
-- [meshed](_autosummary/meshed.html.md): &#96;meshed&#96; contains a set of tools that allow the developer to provide a collection
-- [meshed.base](_autosummary/meshed.base.html.md): Define &#96;FuncNode&#96;, the unit of computation that &#96;meshed&#96; assembles into DAGs.
+- [API reference](api.html.md): | meshed | meshed contains a set of tools that allow the developer to provide a collection of python...
+- [meshed](_autosummary/meshed.html.md): meshed contains a set of tools that allow the developer to provide a collection
+- [meshed.base](_autosummary/meshed.base.html.md): Define FuncNode, the unit of computation that meshed assembles into DAGs.
 - [meshed.cached_dag](_autosummary/meshed.cached_dag.html.md): Compute any var node of a DAG from what it depends on, caching what was computed.
 - [meshed.caching](_autosummary/meshed.caching.html.md): Turn functions into cached properties of a class.
 - [meshed.components](_autosummary/meshed.components.html.md): Ready-made extraction components for meshed graphs.
 - [meshed.composition](_autosummary/meshed.composition.html.md): Specific use of FuncNode and DAG
 - [meshed.dag](_autosummary/meshed.dag.html.md): Making DAGs
 - [meshed.diagnose](_autosummary/meshed.diagnose.html.md): REPL-time diagnosis of a set of functions you intend to mesh into a DAG (lined#10).
-- [meshed.execution](_autosummary/meshed.execution.html.md): Execution strategies: how a &#96;DAG&#96; runs its func nodes on a scope.
-- [meshed.ext](_autosummary/meshed.ext.html.md): | &#96;gk&#96;   | This module is meant to explore a different representation of a computation graph and a d...
+- [meshed.execution](_autosummary/meshed.execution.html.md): Execution strategies: how a DAG runs its func nodes on a scope.
+- [meshed.ext](_autosummary/meshed.ext.html.md): | gk | This module is meant to explore a different representation of a computation graph and a diffe...
 - [meshed.ext.gk](_autosummary/meshed.ext.gk.html.md): This module is meant to explore a different representation of a computation graph
 - [meshed.itools](_autosummary/meshed.itools.html.md): Graph operations over adjacency mappings.
 - [meshed.makers](_autosummary/meshed.makers.html.md): This module contains tools to make meshed objects in different ways.
-- [meshed.rendering](_autosummary/meshed.rendering.html.md): Rendering a &#96;DAG&#96;: as text, as code, as a dot digraph.
+- [meshed.rendering](_autosummary/meshed.rendering.html.md): Rendering a DAG: as text, as code, as a dot digraph.
 - [meshed.slabs](_autosummary/meshed.slabs.html.md): Tools to generate slabs.
 - [meshed.tools](_autosummary/meshed.tools.html.md): Tools to work with meshed
-- [meshed.util](_autosummary/meshed.util.html.md): Function-wrapping, naming, and small data helpers shared across &#96;meshed&#96;.
+- [meshed.util](_autosummary/meshed.util.html.md): Function-wrapping, naming, and small data helpers shared across meshed.
 - [meshed.viz](_autosummary/meshed.viz.html.md): Visualization utilities for the meshed package.
-- [For AI agents](ai-agents.html.md): &#96;meshed&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-06 11:42 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [For AI agents](ai-agents.html.md): meshed ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:01 UTC from commit 6410721 on branch master, for meshe...
 
 ## Optional
 

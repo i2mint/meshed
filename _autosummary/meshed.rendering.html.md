@@ -25,7 +25,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 The ways to show a DAG: text, code, dot. Mixed into `meshed.dag.DAG`.
 
-#### dot_digraph(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+#### dot_digraph(start_lines=(), `*`, end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
 
 Make lines for dot (graphviz) specification of DAG
 
@@ -42,7 +42,7 @@ Make lines for dot (graphviz) specification of DAG
 'x [label="x" shape="none"]'
 ```
 
-#### dot_digraph_ascii(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+#### dot_digraph_ascii(start_lines=(), `*`, end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
 
 Make lines for dot (graphviz) specification of DAG
 
@@ -59,7 +59,7 @@ Make lines for dot (graphviz) specification of DAG
 'x [label="x" shape="none"]'
 ```
 
-#### dot_digraph_body(start_lines=(), , end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
+#### dot_digraph_body(start_lines=(), `*`, end_lines=(), vnode_shape='none', fnode_shape='box', func_display=True)
 
 Make lines for dot (graphviz) specification of DAG
 

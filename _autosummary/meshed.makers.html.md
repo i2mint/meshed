@@ -220,7 +220,7 @@ Map every attribute name of `obj` not starting with an underscore to its value.
 
 Make a `graphviz.Digraph` of the `DAG` that `code_to_dag(src)` builds.
 
-### meshed.makers.dag_to_jdict(dag, , func_to_jdict=None)
+### meshed.makers.dag_to_jdict(dag, `*`, func_to_jdict=None)
 
 Will produce a json-serializable dictionary from a dag.
 
@@ -297,7 +297,7 @@ c,a -> g -> e
 
 Return a list of all non-overlapping matches of pattern in string.
 
-### meshed.makers.fnode_to_jdict(fnode, , func_to_jdict=None)
+### meshed.makers.fnode_to_jdict(fnode, `*`, func_to_jdict=None)
 
 Serialize a `FuncNode` to a dict of its `name`, `func_label`, `bind` and `out`.
 
@@ -348,11 +348,11 @@ Tell whether the class of `o` reports `_ast` as its module.
 Note that on Python 3.12 the `ast` node classes report `ast`, not `_ast`,
 so this returns `False` for them.
 
-### meshed.makers.jdict_to_dag(jdict, , jdict_to_func=None)
+### meshed.makers.jdict_to_dag(jdict, `*`, jdict_to_func=None)
 
 Will produce a dag from a json-serializable dictionary.
 
-### meshed.makers.jdict_to_fnode(jdict, , jdict_to_func=None)
+### meshed.makers.jdict_to_fnode(jdict, `*`, jdict_to_func=None)
 
 Rebuild a `FuncNode` from a dict made by `fnode_to_jdict`.
 
@@ -469,7 +469,7 @@ Let’s look at the first target_value to see what it contains:
 
 Basically, these ast objects contain all we need to know about the (parsed) source.
 
-### meshed.makers.parse_body(body, , body_index=None)
+### meshed.makers.parse_body(body, `*`, body_index=None)
 
 Turn one body statement into a `(target, call)` pair of ast nodes, or `None`.
 

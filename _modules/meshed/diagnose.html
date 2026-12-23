@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/epythet.css?v=20ed5096" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a90edcc9"></script>
+    <script src="../../_static/documentation_options.js?v=0d7658d0"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.190" />
+  <meta name="docsearch:version" content="0.1.191" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -800,12 +800,19 @@ window.runMermaid = runMermaid;</script>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_satisfies</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Whether a value annotated ``a`` can be used where ``b`` is expected."""</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>  <span class="c1"># the parameter list of a Callable[[...], R]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span>
+        <span class="n">b</span><span class="p">,</span> <span class="nb">list</span>
+    <span class="p">):</span>  <span class="c1"># the parameter list of a Callable[[...], R]</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">_satisfies</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
     <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">_normalise</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">_normalise</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">b</span> <span class="ow">or</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">True</span>
-    <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span> <span class="ow">or</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">a</span> <span class="ow">is</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span>
+        <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="n">typing</span><span class="o">.</span><span class="n">Any</span>
+        <span class="ow">or</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span>
+        <span class="ow">or</span> <span class="n">b</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span>
+    <span class="p">):</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_NUMERIC_TOWER</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="p">()):</span>
         <span class="k">return</span> <span class="kc">True</span>
@@ -822,7 +829,9 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="kc">False</span>
     <span class="n">a_args</span><span class="p">,</span> <span class="n">b_args</span> <span class="o">=</span> <span class="n">typing</span><span class="o">.</span><span class="n">get_args</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">typing</span><span class="o">.</span><span class="n">get_args</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">a_args</span> <span class="ow">and</span> <span class="n">b_args</span> <span class="ow">and</span> <span class="n">a_origin</span> <span class="ow">is</span> <span class="n">b_origin</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">a_args</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">b_args</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">_satisfies</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a_args</span><span class="p">,</span> <span class="n">b_args</span><span class="p">))</span>  <span class="c1"># same container: the elements must fit too</span>
+        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="n">_satisfies</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a_args</span><span class="p">,</span> <span class="n">b_args</span><span class="p">)</span>
+        <span class="p">)</span>  <span class="c1"># same container: the elements must fit too</span>
     <span class="k">return</span> <span class="kc">True</span>
 
 
@@ -920,7 +929,9 @@ window.runMermaid = runMermaid;</script>
 <span class="k">class</span><span class="w"> </span><span class="nc">MeshReport</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Everything :func:`diagnose_mesh` found about a set of functions."""</span>
 
-    <span class="n">functions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>  <span class="c1">#: the unique node names of the functions, as the DAG calls them</span>
+    <span class="n">functions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span>
+        <span class="nb">str</span>
+    <span class="p">]</span>  <span class="c1">#: the unique node names of the functions, as the DAG calls them</span>
     <span class="n">mismatches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Mismatch</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">near_misses</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NearMiss</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 
@@ -958,8 +969,16 @@ window.runMermaid = runMermaid;</script>
             <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">)</span><span class="si">}</span><span class="s2"> functions mesh as they are."</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mismatches</span><span class="p">:</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mismatches</span><span class="p">)</span><span class="si">}</span><span class="s2"> mismatches over </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">)</span><span class="si">}</span><span class="s2"> functions:"</span><span class="p">)</span>
-            <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mismatches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">severity</span> <span class="o">!=</span> <span class="s2">"conflict"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">param</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">aspect</span><span class="p">))]</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mismatches</span><span class="p">)</span><span class="si">}</span><span class="s2"> mismatches over </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">)</span><span class="si">}</span><span class="s2"> functions:"</span>
+            <span class="p">)</span>
+            <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">"</span>
+                <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">mismatches</span><span class="p">,</span>
+                    <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">severity</span> <span class="o">!=</span> <span class="s2">"conflict"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">param</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">aspect</span><span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">near_misses</span><span class="p">:</span>
             <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">near_misses</span><span class="p">)</span><span class="si">}</span><span class="s2"> near-miss names:"</span><span class="p">)</span>
             <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">near_misses</span><span class="p">]</span>
@@ -971,7 +990,9 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">_show</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"&lt;empty&gt;"</span>
-    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">)</span>
+    <span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">name</span>
     <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"__name__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="k">else</span> <span class="nb">repr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
@@ -1024,7 +1045,9 @@ window.runMermaid = runMermaid;</script>
     <span class="kn">from</span><span class="w"> </span><span class="nn">meshed.itools</span><span class="w"> </span><span class="kn">import</span> <span class="n">root_nodes</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">meshed.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_set_to_empty</span>
 
-    <span class="n">dag</span> <span class="o">=</span> <span class="n">DAG</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">funcs</span><span class="p">),</span> <span class="n">parameter_merge</span><span class="o">=</span><span class="k">lambda</span> <span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span><span class="p">:</span> <span class="n">first</span><span class="p">)</span>  <span class="c1"># accept everything: we do the judging</span>
+    <span class="n">dag</span> <span class="o">=</span> <span class="n">DAG</span><span class="p">(</span>
+        <span class="nb">list</span><span class="p">(</span><span class="n">funcs</span><span class="p">),</span> <span class="n">parameter_merge</span><span class="o">=</span><span class="k">lambda</span> <span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span><span class="p">:</span> <span class="n">first</span>
+    <span class="p">)</span>  <span class="c1"># accept everything: we do the judging</span>
     <span class="n">roots</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">root_nodes</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">_node_graph</span><span class="p">))</span>
     <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">func_nodes</span><span class="p">]</span>
     <span class="n">outputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">node</span><span class="o">.</span><span class="n">out</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dag</span><span class="o">.</span><span class="n">func_nodes</span><span class="p">}</span>
@@ -1056,12 +1079,26 @@ window.runMermaid = runMermaid;</script>
     <span class="k">for</span> <span class="n">param</span><span class="p">,</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">users</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">found</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">continue</span>  <span class="c1"># shared: already one mesh input</span>
-        <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span> <span class="o">-</span> <span class="p">{</span><span class="n">param</span><span class="p">}),</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="n">near_miss_cutoff</span><span class="p">):</span>
-            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">param</span> <span class="o">==</span> <span class="n">match</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">resembles</span> <span class="o">==</span> <span class="n">param</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">near_misses</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span>
+            <span class="n">param</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span> <span class="o">-</span> <span class="p">{</span><span class="n">param</span><span class="p">}),</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="n">near_miss_cutoff</span>
+        <span class="p">):</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+                <span class="n">n</span><span class="o">.</span><span class="n">param</span> <span class="o">==</span> <span class="n">match</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">resembles</span> <span class="o">==</span> <span class="n">param</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">near_misses</span>
+            <span class="p">):</span>
                 <span class="k">continue</span>  <span class="c1"># the pair was reported from the other side</span>
-            <span class="n">where</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"output of </span><span class="si">{</span><span class="n">match</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">outputs</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"argument of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">argument_names</span><span class="p">[</span><span class="n">match</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">where</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"output of </span><span class="si">{</span><span class="n">match</span><span class="si">}</span><span class="s2">"</span>
+                <span class="k">if</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">outputs</span>
+                <span class="k">else</span> <span class="sa">f</span><span class="s2">"argument of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">argument_names</span><span class="p">[</span><span class="n">match</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
             <span class="n">report</span><span class="o">.</span><span class="n">near_misses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="n">NearMiss</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">match</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">difflib</span><span class="o">.</span><span class="n">SequenceMatcher</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">match</span><span class="p">)</span><span class="o">.</span><span class="n">ratio</span><span class="p">())</span>
+                <span class="n">NearMiss</span><span class="p">(</span>
+                    <span class="n">param</span><span class="p">,</span>
+                    <span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="n">match</span><span class="p">,</span>
+                    <span class="n">where</span><span class="p">,</span>
+                    <span class="n">difflib</span><span class="o">.</span><span class="n">SequenceMatcher</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">match</span><span class="p">)</span><span class="o">.</span><span class="n">ratio</span><span class="p">(),</span>
+                <span class="p">)</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">report</span></div>
 
@@ -1094,8 +1131,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1107,7 +1144,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

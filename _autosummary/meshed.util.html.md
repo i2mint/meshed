@@ -593,7 +593,7 @@ or [array programming](https://en.wikipedia.org/wiki/Array_programming).)
 ['hello 2', 'hello 4', 'hello 6']
 ```
 
-### meshed.util.mk_func_name(func, exclude_names=(), , strict=False, default='func')
+### meshed.util.mk_func_name(func, exclude_names=(), `*`, strict=False, default='func')
 
 Make a name for `func` that doesn’t clash with `exclude_names`.
 
@@ -715,7 +715,7 @@ Append `sep + "1"` to `name`, or increment its existing numbered suffix.
 'item_2'
 ```
 
-### meshed.util.objects_defined_in_module(module, , name_filt=None, obj_filt=None)
+### meshed.util.objects_defined_in_module(module, `*`, name_filt=None, obj_filt=None)
 
 Get a dictionary of objects defined in a Python module, optionally filtered by their names and values.
 
@@ -874,7 +874,7 @@ for that position:
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)], [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)]
 
-### meshed.util.replace_item_in_iterable(iterable, condition, replacement, , egress=None)
+### meshed.util.replace_item_in_iterable(iterable, condition, replacement, `*`, egress=None)
 
 Returns a list where all items satisfying `condition(item)` were replaced
 with `replacement(item)`.

@@ -19,7 +19,7 @@ Return `func` if it is a `FuncNodeKwargsTrans`, else raise `InvalidFunctionParam
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)], [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### meshed.composition.func_node_name_trans(name_trans, , also_apply_to_func_label=False)
+### meshed.composition.func_node_name_trans(name_trans, `*`, also_apply_to_func_label=False)
 
 * **Parameters:**
   * **name_trans** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)], [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]) – A function taking a str and returning a str, or None (to indicate

@@ -27,7 +27,7 @@ Main entry points:
 | [`Extractor`](#meshed.components.Extractor)(extractor_factory, extractor_params, \*)   | Callable extracting from its single input, named and signed to be a DAG node.   |
 |-------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
 
-### *class* meshed.components.Extractor(extractor_factory, extractor_params, , name='extractor', input_name='x')
+### *class* meshed.components.Extractor(extractor_factory, extractor_params, `*`, name='extractor', input_name='x')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

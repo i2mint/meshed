@@ -398,7 +398,7 @@ unless `alternative` says otherwise, here by keeping the original node:
 True
 ```
 
-### meshed.base.dot_lines_of_func_parameters(parameters, out, func_id, , func_label=None, vnode_shape='none', fnode_shape='box', func_display=True)
+### meshed.base.dot_lines_of_func_parameters(parameters, out, func_id, `*`, func_label=None, vnode_shape='none', fnode_shape='box', func_display=True)
 
 Yield graphviz dot lines drawing `parameters` as variable nodes that feed a
 function node `func_id`, which in turn feeds the variable node `out`.
@@ -426,7 +426,7 @@ Converts a list of objects to a list of FuncNodes.
 
 Get a modified `FuncNode` from an iterable of `kwargs_trans` modifiers.
 
-### meshed.base.func_nodes_to_code(func_nodes, func_name='generated_pipeline', , favor_positional=True)
+### meshed.base.func_nodes_to_code(func_nodes, func_name='generated_pipeline', `*`, favor_positional=True)
 
 Convert an iterable of FuncNodes back to executable Python code.
 

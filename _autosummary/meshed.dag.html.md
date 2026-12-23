@@ -768,7 +768,7 @@ Same as `.graph` (node ids instead of `FuncNode` instances).
 
 alias of [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-#### on_duplicate_outs(, dag_name=None)
+#### on_duplicate_outs(`*`, dag_name=None)
 
 Emit a `DuplicateOutsWarning` describing `duplicates`.
 
@@ -777,7 +777,7 @@ This is the default `on_duplicate_outs` strategy of `DAG`. Use
 own (taking `(duplicates, *, dag_name=None)`) to change that. Note that a
 strategy needs to be picklable for the dag to be (so: no lambdas if you pickle).
 
-#### parameter_merge(, same_name=True, same_kind=True, same_default=True, same_annotation=True)
+#### parameter_merge(`*`, same_name=True, same_kind=True, same_default=True, same_annotation=True)
 
 Validates that all the params are exactly the same, returning the first if so.
 
@@ -963,7 +963,7 @@ more than one func node (the last name is the one whose value is visible).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### meshed.dag.duplicate_outs_string(duplicates, , dag_name=None)
+### meshed.dag.duplicate_outs_string(duplicates, `*`, dag_name=None)
 
 Human readable description of a `duplicate_outs` mapping.
 
@@ -1020,7 +1020,7 @@ Again…
 9
 ```
 
-### meshed.dag.ignore_duplicate_outs(duplicates, , dag_name=None)
+### meshed.dag.ignore_duplicate_outs(duplicates, `*`, dag_name=None)
 
 `on_duplicate_outs` strategy that says nothing about duplicate outs.
 
@@ -1127,7 +1127,7 @@ Yield the func nodes, replacing the function of any node whose parameters includ
 `keyword_defaults` name with a partial where those parameters are defaulted and
 moved last; other nodes are yielded as is.
 
-### meshed.dag.raise_on_duplicate_outs(duplicates, , dag_name=None)
+### meshed.dag.raise_on_duplicate_outs(duplicates, `*`, dag_name=None)
 
 `on_duplicate_outs` strategy that raises a `ValidationError`.
 
@@ -1174,7 +1174,7 @@ Raises a `ValidationError` when no node, or more than one, wraps the callable.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### meshed.dag.warn_on_duplicate_outs(duplicates, , dag_name=None)
+### meshed.dag.warn_on_duplicate_outs(duplicates, `*`, dag_name=None)
 
 Emit a `DuplicateOutsWarning` describing `duplicates`.
 
