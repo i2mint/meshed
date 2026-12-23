@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=0d7658d0"></script>
+    <script src="../../_static/documentation_options.js?v=3a8ed2ba"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.191" />
+  <meta name="docsearch:version" content="0.1.192" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1157,15 +1157,19 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="partialized_funcnodes">
 <a class="viewcode-back" href="../../_autosummary/meshed.dag.html#meshed.dag.partialized_funcnodes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">partialized_funcnodes</span><span class="p">(</span><span class="n">func_nodes</span><span class="p">,</span> <span class="o">**</span><span class="n">keyword_defaults</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Yield the func nodes, replacing the function of any node whose parameters include a</span>
-<span class="sd">    ``keyword_defaults`` name with a partial where those parameters are defaulted and</span>
-<span class="sd">    moved last; other nodes are yielded as is.</span>
+<span class="w">    </span><span class="sd">"""Yield the func nodes, replacing the function of any node that reads a</span>
+<span class="sd">    ``keyword_defaults`` variable with a partial where the parameters bound to those</span>
+<span class="sd">    variables are defaulted and moved last; other nodes are yielded as is.</span>
+
+<span class="sd">    ``keyword_defaults`` are keyed by variable (scope) names, which each node's ``bind``</span>
+<span class="sd">    maps to its own parameter names.</span>
 <span class="sd">    """</span>
     <span class="k">for</span> <span class="n">func_node</span> <span class="ow">in</span> <span class="n">func_nodes</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">argnames_to_be_bound</span> <span class="o">:=</span> <span class="nb">set</span><span class="p">(</span><span class="n">keyword_defaults</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span>
-            <span class="n">func_node</span><span class="o">.</span><span class="n">sig</span><span class="o">.</span><span class="n">names</span>
-        <span class="p">):</span>
-            <span class="n">bindings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">extract_items</span><span class="p">(</span><span class="n">keyword_defaults</span><span class="p">,</span> <span class="n">argnames_to_be_bound</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">bindings</span> <span class="o">:=</span> <span class="p">{</span>
+            <span class="n">param</span><span class="p">:</span> <span class="n">keyword_defaults</span><span class="p">[</span><span class="n">var</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">param</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">func_node</span><span class="o">.</span><span class="n">bind</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">keyword_defaults</span>
+        <span class="p">}:</span>
             <span class="c1"># partialize the func and move defaulted params to the end</span>
             <span class="n">partialized_func</span> <span class="o">=</span> <span class="n">partialx</span><span class="p">(</span>
                 <span class="n">func_node</span><span class="o">.</span><span class="n">func</span><span class="p">,</span> <span class="o">**</span><span class="n">bindings</span><span class="p">,</span> <span class="n">_allow_reordering</span><span class="o">=</span><span class="kc">True</span>

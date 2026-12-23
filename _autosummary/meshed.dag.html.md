@@ -180,7 +180,7 @@ That said it is your responsiblity to use the right policy for your particular c
 | [`only_new_duplicate_outs`](#meshed.dag.only_new_duplicate_outs)(strategy, ...)             | Wrap an `on_duplicate_outs` strategy so that it is only called for duplications that are NOT already those of `known_duplicate_outs` (the duplications of the dag(s) a new dag is derived from, which were already dealt with when those dags were made). |
 | [`order_subset_from_list`](#meshed.dag.order_subset_from_list)(items, sublist)             | Sort `sublist` by the position its elements have in `items`.                                                                                                                                                                                              |
 | [`parametrized_dag_factory`](#meshed.dag.parametrized_dag_factory)(dag, param_var_nodes)     | Constructs a factory for sub-DAGs derived from the input DAG, with values of specific 'parameter' variable nodes precomputed and fixed.                                                                                                                   |
-| [`partialized_funcnodes`](#meshed.dag.partialized_funcnodes)(func_nodes, ...)             | Yield the func nodes, replacing the function of any node whose parameters include a `keyword_defaults` name with a partial where those parameters are defaulted and moved last; other nodes are yielded as is.                                            |
+| [`partialized_funcnodes`](#meshed.dag.partialized_funcnodes)(func_nodes, ...)             | Yield the func nodes, replacing the function of any node that reads a `keyword_defaults` variable with a partial where the parameters bound to those variables are defaulted and moved last; other nodes are yielded as is.                               |
 | [`raise_on_duplicate_outs`](#meshed.dag.raise_on_duplicate_outs)(duplicates, \*[, ...])     | `on_duplicate_outs` strategy that raises a `ValidationError`.                                                                                                                                                                                             |
 | `rename_nodes`([func_nodes, renamer, ...])                                                          | Renames variables and functions of a `DAG` or iterable of `FuncNodes`.                                                                                                                                                                                    |
 | [`reorder_on_constraints`](#meshed.dag.reorder_on_constraints)(funcnodes, outs)            | Topologically sort `funcnodes` after appending (in place) mock nodes that chain each `outs` element to the next, print the order, and return `(func_nodes, var_nodes)` without the mock nodes.                                                            |
@@ -1123,9 +1123,12 @@ programming, where initialization arguments are used to set certain fixed values
 
 ### meshed.dag.partialized_funcnodes(func_nodes, \*\*keyword_defaults)
 
-Yield the func nodes, replacing the function of any node whose parameters include a
-`keyword_defaults` name with a partial where those parameters are defaulted and
-moved last; other nodes are yielded as is.
+Yield the func nodes, replacing the function of any node that reads a
+`keyword_defaults` variable with a partial where the parameters bound to those
+variables are defaulted and moved last; other nodes are yielded as is.
+
+`keyword_defaults` are keyed by variable (scope) names, which each node’s `bind`
+maps to its own parameter names.
 
 ### meshed.dag.raise_on_duplicate_outs(duplicates, `*`, dag_name=None)
 

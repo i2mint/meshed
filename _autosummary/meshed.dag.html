@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=0d7658d0"></script>
+    <script src="../_static/documentation_options.js?v=3a8ed2ba"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.191" />
+  <meta name="docsearch:version" content="0.1.192" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -610,7 +610,7 @@ That said it is your responsiblity to use the right policy for your particular c
 <td><p>Constructs a factory for sub-DAGs derived from the input DAG, with values of specific 'parameter' variable nodes precomputed and fixed.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#meshed.dag.partialized_funcnodes" title="meshed.dag.partialized_funcnodes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">partialized_funcnodes</span></code></a>(func_nodes, ...)</p></td>
-<td><p>Yield the func nodes, replacing the function of any node whose parameters include a <code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> name with a partial where those parameters are defaulted and moved last; other nodes are yielded as is.</p></td>
+<td><p>Yield the func nodes, replacing the function of any node that reads a <code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> variable with a partial where the parameters bound to those variables are defaulted and moved last; other nodes are yielded as is.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#meshed.dag.raise_on_duplicate_outs" title="meshed.dag.raise_on_duplicate_outs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raise_on_duplicate_outs</span></code></a>(duplicates, *[, ...])</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">on_duplicate_outs</span></code> strategy that raises a <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>.</p></td>
@@ -1657,9 +1657,11 @@ programming, where initialization arguments are used to set certain fixed values
 <dl class="py function">
 <dt class="sig sig-object py" id="meshed.dag.partialized_funcnodes">
 <span class="sig-prename descclassname"><span class="pre">meshed.dag.</span></span><span class="sig-name descname"><span class="pre">partialized_funcnodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func_nodes</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">keyword_defaults</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/meshed/dag.html#partialized_funcnodes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#meshed.dag.partialized_funcnodes" title="Link to this definition">#</a></dt>
-<dd><p>Yield the func nodes, replacing the function of any node whose parameters include a
-<code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> name with a partial where those parameters are defaulted and
-moved last; other nodes are yielded as is.</p>
+<dd><p>Yield the func nodes, replacing the function of any node that reads a
+<code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> variable with a partial where the parameters bound to those
+variables are defaulted and moved last; other nodes are yielded as is.</p>
+<p><code class="docutils literal notranslate"><span class="pre">keyword_defaults</span></code> are keyed by variable (scope) names, which each node’s <code class="docutils literal notranslate"><span class="pre">bind</span></code>
+maps to its own parameter names.</p>
 </dd></dl>
 
 <dl class="py function">

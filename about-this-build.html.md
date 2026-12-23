@@ -1,17 +1,15 @@
 # About this build
 
-This documentation was built on **2026-12-23 15:01 UTC** from commit 6410721 on branch master, for **meshed 0.1.191** (from pyproject.toml).
+This documentation was built on **2026-12-23 15:06 UTC** from commit fcf27c5 on branch master, for **meshed 0.1.192** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.191) is behind the latest release on PyPI (0.1.192): `pip install meshed` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 64107210420b65aabdc51659479515344c1684a2 |
+| Commit              | fcf27c5937a2d885e1c039ec49163492e3fcb976 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,9 +20,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/meshed                                                                 |
-| Run          | 51362369648                                                                   |
+| Run          | 51363720939                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 64107210420b65aabdc51659479515344c1684a2 (in the history of the built commit) |
+| Event commit | fcf27c5937a2d885e1c039ec49163492e3fcb976 (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +47,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.192, newer than the documented version (0.1.191).
+Latest release: 0.1.192, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/meshed && cd meshed
-git checkout 64107210420b65aabdc51659479515344c1684a2
+git checkout fcf27c5937a2d885e1c039ec49163492e3fcb976
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

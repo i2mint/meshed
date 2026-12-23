@@ -25,7 +25,7 @@
 - [meshed.util](_autosummary/meshed.util.html.md): Function-wrapping, naming, and small data helpers shared across meshed.
 - [meshed.viz](_autosummary/meshed.viz.html.md): Visualization utilities for the meshed package.
 - [For AI agents](ai-agents.html.md): meshed ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:01 UTC from commit 6410721 on branch master, for meshe...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 15:06 UTC from commit fcf27c5 on branch master, for meshe...
 
 ## Optional
 
