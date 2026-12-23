@@ -417,15 +417,19 @@ from i2 import partialx
 
 # TODO: doctests
 def partialized_funcnodes(func_nodes, **keyword_defaults):
-    """Yield the func nodes, replacing the function of any node whose parameters include a
-    ``keyword_defaults`` name with a partial where those parameters are defaulted and
-    moved last; other nodes are yielded as is.
+    """Yield the func nodes, replacing the function of any node that reads a
+    ``keyword_defaults`` variable with a partial where the parameters bound to those
+    variables are defaulted and moved last; other nodes are yielded as is.
+
+    ``keyword_defaults`` are keyed by variable (scope) names, which each node's ``bind``
+    maps to its own parameter names.
     """
     for func_node in func_nodes:
-        if argnames_to_be_bound := set(keyword_defaults).intersection(
-            func_node.sig.names
-        ):
-            bindings = dict(extract_items(keyword_defaults, argnames_to_be_bound))
+        if bindings := {
+            param: keyword_defaults[var]
+            for param, var in func_node.bind.items()
+            if isinstance(var, str) and var in keyword_defaults
+        }:
             # partialize the func and move defaulted params to the end
             partialized_func = partialx(
                 func_node.func, **bindings, _allow_reordering=True
